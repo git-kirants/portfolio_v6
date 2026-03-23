@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "JetBrains Mono Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  --color-background: #0a0a0a;
+  --color-foreground: #f5f5f5;
+
+  --color-card: #0d0d0d;
+  --color-card-foreground: #f5f5f5;
+
+  --color-popover: #0d0d0d;
+  --popover-foreground: #f5f5f5;
+
+  --color-primary: #f5f5f5;
+  --color-primary-foreground: #0a0a0a;
+
+  --color-secondary: #1a1a1a;
+  --color-secondary-foreground: #f5f5f5;
+
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #a1a1aa; /* zinc-400 */
+
+  --color-accent: #1a1a1a;
+  --color-accent-foreground: #f5f5f5;
+
+  --color-destructive: #7f1d1d;
+  --color-destructive-foreground: #f5f5f5;
+
+  --color-border: #27272a; /* zinc-800 */
+  --color-input: #27272a;
+  --color-ring: #f5f5f5;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+:root {
+  --background: 10 10 10;
+  --foreground: 245 245 245;
+  --card: 13 13 13;
+  --card-foreground: 245 245 245;
+  --popover: 13 13 13;
+  --popover-foreground: 245 245 245;
+  --primary: 245 245 245;
+  --primary-foreground: 10 10 10;
+  --secondary: 26 26 26;
+  --secondary-foreground: 245 245 245;
+  --muted: 26 26 26;
+  --muted-foreground: 161 161 170;
+  --accent: 26 26 26;
+  --accent-foreground: 245 245 245;
+  --destructive: 127 29 29;
+  --destructive-foreground: 245 245 245;
+  --border: 39 39 42;
+  --input: 39 39 42;
+  --ring: 245 245 245;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  html {
+    @apply scroll-smooth;
+  }
+}

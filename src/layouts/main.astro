@@ -1,0 +1,54 @@
+---
+/**
+ * @file Base Layout
+ * @description The root layout wrapper providing common shell structure (HTML, Head, Body).
+ * Implements Astro's View Transitions API and persists core UI state.
+ */
+
+import "@/styles/global.css"
+import { ClientRouter } from "astro:transitions"
+import { NavbarWrapper } from "@/components/navbar-wrapper"
+import Footer from "@/components/footer.astro"
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kiran T S | Portfolio</title>
+    
+    <!-- 
+      Astro 5+ ClientRouter enables SPA-like client-side navigation.
+      We optimize duration for a snappier user experience.
+    -->
+    <ClientRouter />
+    <style is:global>
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        /* Default 0.3s can feel sluggish; 0.15s strikes a better balance */
+        animation-duration: 0.15s;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 
+      THEME & ACCESSIBILITY:
+      Selection colors are customized for brand consistency.
+      'antialiased' ensures crisp typography.
+    -->
+    <div class="flex min-h-svh flex-col relative bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground">
+      
+      <!-- 
+        PERSISTENCE:
+        Navbar is persisted across navigations to prevent re-hydration flashes 
+        and maintain animation state (e.g. show/hide on scroll).
+      -->
+      <NavbarWrapper client:load transition:persist />
+      
+      <slot />
+      
+      <Footer />
+    </div>
+  </body>
+</html>

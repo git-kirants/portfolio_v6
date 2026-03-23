@@ -1,0 +1,21 @@
+---
+import { portfolioProjects } from "@/lib/constants";
+import Layout from "@/layouts/main.astro";
+import { ProjectHero } from "@/components/projects/project-hero";
+import { ProjectDevLog } from "@/components/projects/project-devlog";
+
+export const getStaticPaths = () =>
+  portfolioProjects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+
+const { project } = Astro.props;
+---
+
+<Layout>
+  <main class="w-full">
+    <ProjectHero client:load project={project} />
+    <ProjectDevLog client:visible project={project} />
+  </main>
+</Layout>

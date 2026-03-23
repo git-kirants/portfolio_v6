@@ -1,0 +1,18 @@
+---
+import Layout from "@/layouts/main.astro"
+import { HeroSection } from "@/components/sections/hero-section"
+import { Skills } from "@/components/sections/skills"
+import { ProjectsSection } from "@/components/projects/projects-section"
+import { About } from "@/components/sections/about"
+import { Contact } from "@/components/sections/contact"
+---
+
+<Layout>
+  <main class="w-full">
+    <HeroSection client:load />
+    <Skills client:visible />
+    <ProjectsSection client:visible />
+    <About client:visible />
+    <Contact client:visible />
+  </main>
+</Layout>
