@@ -39,16 +39,16 @@ export const ProjectCard = ({
         />
       </div>
 
-      <div className="p-8 flex flex-col flex-grow">
+      <div className="p-6 md:p-8 flex flex-col flex-grow">
         <div className="flex justify-between items-start mb-4">
           <div>
             <h3 
               style={{ viewTransitionName: `project-heading-${id}` }}
-              className="text-2xl font-bold tracking-tight mb-2 group-hover:text-primary transition-colors"
+              className="text-xl sm:text-2xl font-bold tracking-tight mb-2 group-hover:text-primary transition-colors"
             >
               {heading}
             </h3>
-            <p className="text-sm text-zinc-500 font-mono uppercase tracking-widest">{subheading}</p>
+            <p className="text-[10px] sm:text-sm text-zinc-500 font-mono uppercase tracking-widest">{subheading}</p>
           </div>
           <div className="flex gap-2">
             {project.sourceCodeUrl && project.sourceCodeUrl !== "#" && (

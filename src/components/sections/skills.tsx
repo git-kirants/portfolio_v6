@@ -84,29 +84,29 @@ const categories = [
 
 export const Skills = () => {
   return (
-    <section className="py-24 md:py-32" id="skills">
+    <section className="py-16 md:py-32" id="skills">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <div className="flex flex-col gap-4 mb-16">
-          <span className="text-muted-foreground font-mono text-sm tracking-widest uppercase">/ SKILLS</span>
+        <div className="flex flex-col gap-4 mb-12 md:mb-16">
+          <span className="text-muted-foreground font-mono text-xs sm:text-sm tracking-widest uppercase">/ SKILLS</span>
           <div className="h-1 w-12 bg-primary"></div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-foreground">What I work with</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-foreground">What I work with</h2>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-8 md:space-y-12">
           {categories.map((category, catIdx) => (
             <div 
               key={category.name}
-              className={`grid grid-cols-1 md:grid-cols-[160px_1fr] gap-6 md:gap-12 items-start pb-12 ${
+              className={`grid grid-cols-1 md:grid-cols-[160px_1fr] gap-4 md:gap-12 items-start pb-8 md:pb-12 ${
                 catIdx !== categories.length - 1 ? "border-b border-zinc-800/50" : ""
               }`}
             >
               <div className="pt-1">
-                <span className="text-xs font-mono font-medium text-zinc-500 uppercase tracking-[0.2em]">
+                <span className="text-[10px] sm:text-xs font-mono font-medium text-zinc-500 uppercase tracking-[0.2em]">
                   {category.name}
                 </span>
               </div>
               
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 {techCardsItems.slice(category.range[0], category.range[1]).map((skill, idx) => {
                   const Icon = iconMap[skill.icon] || IconBrandTabler;
                   
@@ -127,14 +127,14 @@ export const Skills = () => {
                         delay: idx * 0.02,
                         ease: "easeOut"
                       }}
-                      className="group flex items-center gap-2.5 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 hover:border-zinc-600 hover:bg-zinc-800/60 transition-all cursor-default"
+                      className="group flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 md:px-4 md:py-2.5 hover:border-zinc-600 hover:bg-zinc-800/60 transition-all cursor-default"
                     >
                       <Icon 
-                        size={16} 
+                        size={14} 
                         stroke={1.5} 
-                        className="text-zinc-400 group-hover:text-primary transition-colors" 
+                        className="text-zinc-400 group-hover:text-primary transition-colors sm:size-4" 
                       />
-                      <span className="text-sm font-medium text-zinc-300">
+                      <span className="text-xs sm:text-sm font-medium text-zinc-300">
                         {skill.name}
                       </span>
                     </motion.div>

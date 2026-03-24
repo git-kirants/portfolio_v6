@@ -26,32 +26,33 @@ import Footer from "@/components/footer.astro"
       Astro 5+ ClientRouter enables SPA-like client-side navigation.
       We optimize duration for a snappier user experience.
     -->
-    <ClientRouter />
+    <ClientRouter fallback="swap" />
     <style is:global>
+      :root {
+        view-transition-name: none;
+      }
+      
       ::view-transition-old(root),
       ::view-transition-new(root) {
-        /* Default 0.3s can feel sluggish; 0.15s strikes a better balance */
-        animation-duration: 0.15s;
+        animation-duration: 0.2s;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Prevent white flash by forcing background color on html and body */
+      html {
+        background-color: #0a0a0a;
+      }
+      
+      body {
+        background-color: #0a0a0a;
+        margin: 0;
       }
     </style>
   </head>
-  <body>
-    <!-- 
-      THEME & ACCESSIBILITY:
-      Selection colors are customized for brand consistency.
-      'antialiased' ensures crisp typography.
-    -->
-    <div class="flex min-h-svh flex-col relative bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground">
-      
-      <!-- 
-        PERSISTENCE:
-        Navbar is persisted across navigations to prevent re-hydration flashes 
-        and maintain animation state (e.g. show/hide on scroll).
-      -->
+  <body class="bg-background">
+    <div class="flex min-h-svh flex-col relative bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground" transition:animate="fade">
       <NavbarWrapper client:load transition:persist />
-      
       <slot />
-      
       <Footer />
     </div>
   </body>

@@ -49,7 +49,7 @@ export const Navbar = ({
       }}
       className={cn(
         "fixed top-4 inset-x-0 max-w-fit mx-auto z-50",
-        "flex items-center justify-center space-x-4 px-8 py-3",
+        "flex items-center justify-center space-x-6 px-6 py-2.5 sm:space-x-4 sm:px-8 sm:py-3",
         "bg-background/80 backdrop-blur-md border border-border rounded-full",
         className
       )}
@@ -60,10 +60,10 @@ export const Navbar = ({
           href={navItem.link}
           className={cn(
             "relative flex items-center space-x-1 text-sm font-medium transition-colors",
-            "text-muted-foreground hover:text-foreground"
+            "text-muted-foreground hover:text-foreground p-1"
           )}
         >
-          <span className="block sm:hidden">{navItem.icon}</span>
+          <span className="block sm:hidden transform scale-125">{navItem.icon}</span>
           <span className="hidden sm:block">{navItem.name}</span>
         </a>
       ))}
