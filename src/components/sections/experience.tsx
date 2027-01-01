@@ -1,50 +1,39 @@
 import { IconArrowUpRight } from "@tabler/icons-react"
-import { motion } from "framer-motion"
 import { educationItem, experienceItems, siteConfig } from "@/lib/constants"
 
 export const Experience = () => {
   return (
-    <section id="experience" className="bg-background py-24 md:py-32">
+    <section id="experience" className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:mb-16 md:flex-row md:items-end">
-          <div className="space-y-2.5">
-            <p className="text-[13px] font-medium text-muted-foreground">
-              Experience
-            </p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.025em] text-foreground sm:text-4xl md:text-[2.75rem]">
-              Where I&apos;ve built
-            </h2>
-          </div>
+        <div className="mb-10 flex flex-col items-start justify-between gap-4 md:mb-14 md:flex-row md:items-end">
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
+            Where I&apos;ve built
+          </h2>
 
           <a
             href={siteConfig.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground transition-colors hover:text-signal"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-accent-cobalt transition-colors hover:text-accent-cobalt-hover"
           >
             <span>Download resume</span>
-            <IconArrowUpRight
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              stroke={1.75}
-            />
+            <IconArrowUpRight className="h-4 w-4" stroke={1.85} />
           </a>
         </div>
 
-        {/* Borderless tonal cards separated purely by whitespace rhythm */}
         <div className="space-y-4">
-          {experienceItems.map((item, idx) => (
-            <motion.article
+          {experienceItems.map((item) => (
+            <article
               key={`${item.company}-${item.period}`}
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: idx * 0.04, ease: "easeOut" }}
-              className="grid grid-cols-1 gap-5 rounded-2xl bg-surface p-6 md:grid-cols-[220px_1fr] md:gap-12 md:p-8"
+              className={`layer-card grid grid-cols-1 gap-5 rounded-[1.25rem] p-6 md:grid-cols-[230px_1fr] md:gap-10 md:p-8 ${
+                item.current ? "border-l-[3px] border-l-accent-teal" : ""
+              }`}
             >
-              <div className="space-y-1">
-                <p className="font-mono text-[12.5px] text-muted-foreground">
+              <div className="space-y-2">
+                <p className="layer-well inline-block rounded-lg px-2.5 py-1 font-mono text-[12px] text-foreground">
                   {item.period}
                 </p>
-                <p className="text-[13px] text-muted-foreground/80">
+                <p className="text-[13px] text-muted-foreground">
                   {item.location}
                 </p>
               </div>
@@ -52,57 +41,58 @@ export const Experience = () => {
               <div className="space-y-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-[1.15rem] font-medium tracking-[-0.01em] text-foreground">
+                    <h3 className="text-[1.15rem] font-semibold tracking-[-0.015em] text-foreground">
                       {item.role}
                     </h3>
                     {item.current && (
-                      <span className="rounded-full bg-signal/12 px-2.5 py-0.5 text-[11.5px] font-medium text-signal">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-teal-soft px-2.5 py-0.5 text-[12px] font-medium text-accent-teal">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent-teal" aria-hidden="true" />
                         Current
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-[14.5px] text-muted-foreground">
+                  <p className="mt-0.5 text-[14.5px] font-medium text-muted-foreground">
                     {item.company}
                   </p>
                 </div>
 
-                <ul className="max-w-[65ch] space-y-2 text-[14.5px] leading-[1.65] text-muted-foreground">
+                <ul className="max-w-[66ch] space-y-2 text-[14.5px] leading-[1.65] text-muted-foreground">
                   {item.summary.map((point) => (
                     <li key={point} className="flex items-start gap-3">
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-foreground/25"
+                        className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                          item.current ? "bg-accent-teal/70" : "bg-accent-cobalt/55"
+                        }`}
                       />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
 
-        {/* Education grouped cleanly below with tonal distinction */}
-        <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl bg-surface/60 px-6 py-6 md:grid-cols-[220px_1fr] md:gap-12 md:px-8">
+        {/* Education framed in a recessed tonal well for clear hierarchy below work roles */}
+        <div className="layer-well mt-6 grid grid-cols-1 gap-4 rounded-xl px-6 py-6 md:grid-cols-[230px_1fr] md:gap-10 md:px-8">
           <div className="space-y-1">
-            <p className="text-[12.5px] font-medium text-muted-foreground">
-              Education
-            </p>
-            <p className="font-mono text-[12.5px] text-muted-foreground">
+            <p className="text-[13px] font-medium text-foreground">Education</p>
+            <p className="font-mono text-[12px] text-muted-foreground">
               {educationItem.period}
             </p>
           </div>
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[1.05rem] font-medium text-foreground">
+              <h3 className="text-[1.05rem] font-semibold text-foreground">
                 {educationItem.degree}
               </h3>
-              <span className="rounded-full bg-card px-3 py-0.5 font-mono text-[12px] text-foreground">
+              <span className="layer-card rounded-full px-3 py-0.5 font-mono text-[12px] font-medium text-foreground">
                 {educationItem.score}
               </span>
             </div>
             <p className="mt-1 text-[14px] text-muted-foreground">
-              {educationItem.institution} · {educationItem.university}
+              {educationItem.institution}, {educationItem.university}
             </p>
           </div>
         </div>

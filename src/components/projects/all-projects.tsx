@@ -27,11 +27,10 @@ export const AllProjects = () => {
 
   return (
     <div className="space-y-10">
-      {/* Segmented pill tray — tonal depth instead of bottom border */}
       <div
         role="tablist"
         aria-label="Filter projects by category"
-        className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-surface p-1.5 sm:rounded-full"
+        className="layer-well inline-flex flex-wrap items-center gap-1 rounded-2xl p-1.5 sm:rounded-full"
       >
         {categories.map((category) => {
           const count =
@@ -50,7 +49,7 @@ export const AllProjects = () => {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-all",
                 isSelected
-                  ? "bg-card text-foreground shadow-[0_1px_3px_rgba(20,20,19,0.08)]"
+                  ? "layer-card text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -58,7 +57,7 @@ export const AllProjects = () => {
               <span
                 className={cn(
                   "font-mono text-[11px]",
-                  isSelected ? "text-signal" : "text-muted-foreground/70"
+                  isSelected ? "text-accent-cobalt" : "text-muted-foreground/80"
                 )}
               >
                 {count}
@@ -68,7 +67,7 @@ export const AllProjects = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 md:gap-8">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-7">
         {filtered.map((project: ProjectProps, idx: number) => (
           <ProjectCard key={project.id} project={project} index={idx} />
         ))}

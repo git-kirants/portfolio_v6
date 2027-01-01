@@ -9,32 +9,28 @@ import { IconArrowLeft } from "@tabler/icons-react"
   title={`Work & Archive — ${siteConfig.name}`}
   description={`Browse all ${portfolioProjects.length} software engineering, DevSecOps, web, AR, and desktop projects built by ${siteConfig.name}.`}
 >
-  <main class="mx-auto max-w-6xl px-5 pt-28 pb-24 md:px-8 md:pt-36 md:pb-32">
-    <a
-      href="/"
-      class="group mb-10 inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground"
-    >
-      <IconArrowLeft
-        size={15}
-        stroke={1.75}
-        className="transition-transform group-hover:-translate-x-0.5"
-      />
-      <span>Back home</span>
-    </a>
+  <main class="hero-surface min-h-svh pt-28 pb-24 md:pt-36 md:pb-32">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <a
+        href="/"
+        class="mb-8 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-muted-foreground transition-colors hover:text-accent-cobalt"
+      >
+        <IconArrowLeft size={15} stroke={1.85} />
+        <span>Back home</span>
+      </a>
 
-    <div class="mb-12 space-y-4">
-      <p class="text-[13px] font-medium text-muted-foreground">
-        Archive · {portfolioProjects.length} projects
-      </p>
-      <h1 class="font-serif text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl md:text-[3.75rem]">
-        All work
-      </h1>
-      <p class="max-w-[56ch] text-[1.05rem] leading-[1.65] text-muted-foreground">
-        A complete index of platforms, applications, and experiments across
-        full-stack systems, DevSecOps, web interfaces, AR, and desktop tools.
-      </p>
+      <div class="mb-10 space-y-3">
+        <h1 class="font-display text-4xl font-semibold tracking-[-0.035em] text-foreground sm:text-5xl md:text-[3.5rem]">
+          All work
+        </h1>
+        <p class="max-w-[58ch] text-[1.05rem] leading-[1.68] text-muted-foreground">
+          {portfolioProjects.length} platforms, applications, and experiments
+          across full-stack systems, DevSecOps, web interfaces, AR, and desktop
+          tools.
+        </p>
+      </div>
+
+      <AllProjects client:load />
     </div>
-
-    <AllProjects client:load />
   </main>
 </Layout>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <style>
-    .bg { fill: #141413; }
-    .glyph { stroke: #faf9f5; }
-    .accent { fill: #da7756; }
+    .bg { fill: #0f172a; }
+    .glyph { stroke: #f8fafc; }
+    .accent { fill: #3b82f6; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #faf9f5; }
-      .glyph { stroke: #141413; }
-      .accent { fill: #c15f3c; }
+      .bg { fill: #edf2f7; }
+      .glyph { stroke: #0f172a; }
+      .accent { fill: #1d4ed8; }
     }
   </style>
   <rect class="bg" width="64" height="64" rx="16" />
