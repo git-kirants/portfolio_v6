@@ -43,7 +43,7 @@ export const ProjectCard = ({
         initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="surface-card group grid grid-cols-1 overflow-hidden rounded-3xl border border-border bg-card hover:border-foreground/20 md:grid-cols-12"
+        className="surface-card group grid grid-cols-1 overflow-hidden rounded-3xl bg-card md:grid-cols-12"
       >
         <a
           href={`/projects/${id}`}
@@ -64,7 +64,7 @@ export const ProjectCard = ({
           <div className="mb-5 flex items-center justify-between gap-4 text-[13px] text-muted-foreground">
             <span>
               <span className="font-medium text-signal">Featured</span>
-              <span className="mx-2 text-border">·</span>
+              <span className="mx-2 text-muted-foreground/40">·</span>
               {category}
             </span>
             <span className="font-mono text-[12px]">{year}</span>
@@ -105,19 +105,19 @@ export const ProjectCard = ({
             {visibleTags.map((tech) => (
               <span
                 key={tech}
-                className="rounded-lg bg-secondary px-2.5 py-1 text-[12px] font-medium text-secondary-foreground/85"
+                className="rounded-lg bg-surface px-2.5 py-1 text-[12px] font-medium text-foreground/80"
               >
                 {tech}
               </span>
             ))}
             {extraTags > 0 && (
-              <span className="rounded-lg bg-secondary px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+              <span className="rounded-lg bg-surface px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
                 +{extraTags}
               </span>
             )}
           </div>
 
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
             <a
               href={`/projects/${id}`}
               className="group/cta inline-flex items-center gap-2 text-[14px] font-medium text-foreground transition-colors hover:text-signal"
@@ -169,12 +169,12 @@ export const ProjectCard = ({
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2), ease: "easeOut" }}
-      className="surface-card group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card hover:border-foreground/20"
+      className="surface-card group flex h-full flex-col overflow-hidden rounded-3xl bg-card"
     >
       <a
         href={`/projects/${id}`}
         aria-label={`View ${heading} case study`}
-        className="block aspect-square overflow-hidden border-b border-border/60 bg-plate"
+        className="block aspect-square overflow-hidden bg-plate"
       >
         <img
           src={imageUrl}
@@ -214,7 +214,7 @@ export const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${heading} source code on GitHub`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <IconBrandGithub className="h-4 w-4" stroke={1.75} />
               </a>
@@ -225,7 +225,7 @@ export const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${heading} live site`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <IconArrowUpRight className="h-4 w-4" stroke={1.75} />
               </a>
@@ -241,19 +241,19 @@ export const ProjectCard = ({
           {visibleTags.map((tech) => (
             <span
               key={tech}
-              className="rounded-lg bg-secondary px-2.5 py-0.5 text-[12px] font-medium text-secondary-foreground/85"
+              className="rounded-lg bg-surface px-2.5 py-0.5 text-[12px] font-medium text-foreground/80"
             >
               {tech}
             </span>
           ))}
           {extraTags > 0 && (
-            <span className="rounded-lg bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="rounded-lg bg-surface px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
               +{extraTags}
             </span>
           )}
         </div>
 
-        <div className="mt-auto border-t border-border pt-4">
+        <div className="mt-auto pt-1">
           <a
             href={`/projects/${id}`}
             className="group/cta inline-flex items-center gap-1.5 text-[13.5px] font-medium text-foreground transition-colors hover:text-signal"

@@ -3,6 +3,7 @@ import { IconMenu2, IconX, IconArrowUpRight } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 import { siteConfig } from "@/lib/constants"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
+import { BrandLogo } from "@/components/ui/brand-logo"
 
 export interface NavItem {
   name: string
@@ -39,18 +40,19 @@ export const Navbar = ({
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-200",
         scrolled
-          ? "border-b border-border/80 bg-background/85 backdrop-blur-lg"
-          : "border-b border-transparent bg-background/0",
+          ? "bg-background/88 shadow-[0_1px_0_rgba(20,20,19,0.06)] backdrop-blur-lg dark:shadow-[0_1px_0_rgba(255,255,255,0.06)]"
+          : "bg-transparent",
         className
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-        {/* Refined Serif Wordmark */}
+        {/* Brand mark + Wordmark */}
         <a
           href="/#home"
-          className="rounded-sm font-serif text-[1.2rem] font-medium tracking-[-0.025em] text-foreground transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          className="group inline-flex items-center gap-2.5 rounded-sm font-serif text-[1.15rem] font-medium tracking-[-0.025em] text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          {siteConfig.name}
+          <BrandLogo size={26} />
+          <span>{siteConfig.name}</span>
         </a>
 
         {/* Desktop Navigation */}
@@ -103,7 +105,7 @@ export const Navbar = ({
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background/95 px-5 py-4 backdrop-blur-lg md:hidden"
+          className="bg-surface/95 px-5 py-4 shadow-[0_12px_32px_-12px_rgba(20,20,19,0.12)] backdrop-blur-lg md:hidden"
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-0.5">
             {navItems.map((navItem) => (

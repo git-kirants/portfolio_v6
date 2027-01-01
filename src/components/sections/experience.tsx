@@ -4,13 +4,10 @@ import { educationItem, experienceItems, siteConfig } from "@/lib/constants"
 
 export const Experience = () => {
   return (
-    <section
-      id="experience"
-      className="border-t border-border py-24 md:py-32"
-    >
+    <section id="experience" className="bg-background py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mb-14 flex flex-col items-start justify-between gap-6 md:mb-16 md:flex-row md:items-end">
-          <div className="space-y-3">
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+          <div className="space-y-2.5">
             <p className="text-[13px] font-medium text-muted-foreground">
               Experience
             </p>
@@ -33,14 +30,15 @@ export const Experience = () => {
           </a>
         </div>
 
-        <div className="divide-y divide-border border-t border-b border-border">
+        {/* Borderless tonal cards separated purely by whitespace rhythm */}
+        <div className="space-y-4">
           {experienceItems.map((item, idx) => (
             <motion.article
               key={`${item.company}-${item.period}`}
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: idx * 0.04, ease: "easeOut" }}
-              className="grid grid-cols-1 gap-4 py-9 md:grid-cols-[240px_1fr] md:gap-12 md:py-11"
+              className="grid grid-cols-1 gap-5 rounded-2xl bg-surface p-6 md:grid-cols-[220px_1fr] md:gap-12 md:p-8"
             >
               <div className="space-y-1">
                 <p className="font-mono text-[12.5px] text-muted-foreground">
@@ -58,7 +56,7 @@ export const Experience = () => {
                       {item.role}
                     </h3>
                     {item.current && (
-                      <span className="rounded-full bg-signal/10 px-2.5 py-0.5 text-[11.5px] font-medium text-signal">
+                      <span className="rounded-full bg-signal/12 px-2.5 py-0.5 text-[11.5px] font-medium text-signal">
                         Current
                       </span>
                     )}
@@ -84,10 +82,10 @@ export const Experience = () => {
           ))}
         </div>
 
-        {/* Education */}
-        <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-[240px_1fr] md:gap-12">
+        {/* Education grouped cleanly below with tonal distinction */}
+        <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl bg-surface/60 px-6 py-6 md:grid-cols-[220px_1fr] md:gap-12 md:px-8">
           <div className="space-y-1">
-            <p className="text-[13px] font-medium text-muted-foreground">
+            <p className="text-[12.5px] font-medium text-muted-foreground">
               Education
             </p>
             <p className="font-mono text-[12.5px] text-muted-foreground">
@@ -99,7 +97,7 @@ export const Experience = () => {
               <h3 className="text-[1.05rem] font-medium text-foreground">
                 {educationItem.degree}
               </h3>
-              <span className="font-mono text-[12.5px] text-foreground">
+              <span className="rounded-full bg-card px-3 py-0.5 font-mono text-[12px] text-foreground">
                 {educationItem.score}
               </span>
             </div>

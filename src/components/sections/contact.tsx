@@ -22,7 +22,7 @@ export const Contact = () => {
   }
 
   return (
-    <section id="contact" className="border-t border-border py-24 md:py-36">
+    <section id="contact" className="bg-surface py-24 md:py-36">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <motion.div
           initial={false}
@@ -59,7 +59,7 @@ export const Contact = () => {
               type="button"
               onClick={handleCopyEmail}
               aria-label="Copy email address"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card px-5 text-[14px] font-medium text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.03)] transition-colors hover:border-foreground/25 hover:bg-secondary/70"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-card px-5 text-[14px] font-medium text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.04)] transition-colors hover:bg-accent"
             >
               {copied ? (
                 <>
@@ -75,7 +75,7 @@ export const Contact = () => {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 border-t border-border pt-7">
+          <div className="flex flex-wrap items-center gap-6 pt-4">
             <a
               href={siteConfig.github}
               target="_blank"

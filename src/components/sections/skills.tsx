@@ -64,9 +64,9 @@ const iconMap: Record<string, TablerIcon> = {
 
 export const Skills = () => {
   return (
-    <section id="skills" className="border-t border-border py-24 md:py-32">
+    <section id="skills" className="bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mb-14 space-y-3 md:mb-16">
+        <div className="mb-12 space-y-2.5 md:mb-16">
           <p className="text-[13px] font-medium text-muted-foreground">
             Skills &amp; tooling
           </p>
@@ -75,17 +75,16 @@ export const Skills = () => {
           </h2>
         </div>
 
-        <div className="divide-y divide-border border-t border-b border-border">
+        {/* Gestalt proximity 2x2 grid of borderless elevated cards */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {skillCategories.map((category) => (
             <div
               key={category.name}
-              className="grid grid-cols-1 items-start gap-5 py-8 md:grid-cols-[240px_1fr] md:gap-12 md:py-9"
+              className="surface-card space-y-5 rounded-3xl bg-card p-6 md:p-8"
             >
-              <div className="pt-1">
-                <h3 className="text-[13.5px] font-medium text-muted-foreground">
-                  {category.name}
-                </h3>
-              </div>
+              <h3 className="text-[13.5px] font-semibold tracking-[-0.01em] text-foreground">
+                {category.name}
+              </h3>
 
               <div className="flex flex-wrap gap-2">
                 {category.items.map((skill, idx) => {
@@ -101,7 +100,7 @@ export const Skills = () => {
                         delay: idx * 0.015,
                         ease: "easeOut",
                       }}
-                      className="group inline-flex cursor-default items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-[13.5px] text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.025)] transition-colors hover:border-foreground/25 hover:bg-secondary/60"
+                      className="group inline-flex cursor-default items-center gap-2 rounded-xl bg-surface px-3.5 py-2 text-[13.5px] text-foreground transition-colors hover:bg-accent"
                     >
                       <Icon
                         size={15}

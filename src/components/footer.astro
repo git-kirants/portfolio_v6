@@ -1,19 +1,21 @@
 ---
 import { siteConfig } from "@/lib/constants"
+import { BrandLogo } from "@/components/ui/brand-logo"
 const year = new Date().getFullYear()
 ---
 
-<footer class="border-t border-border bg-background">
+<footer class="bg-background">
   <div class="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-14">
     <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-      <div class="flex items-baseline gap-3">
-        <span class="font-serif text-lg font-medium tracking-[-0.02em] text-foreground">
+      <a href="/#home" class="inline-flex items-center gap-2.5 transition-opacity hover:opacity-80">
+        <BrandLogo size={22} />
+        <span class="font-serif text-[1.05rem] font-medium tracking-[-0.02em] text-foreground">
           {siteConfig.name}
         </span>
         <span class="text-xs text-muted-foreground">
           © {year}
         </span>
-      </div>
+      </a>
 
       <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-2">
         <a href="/#work" class="text-[13.5px] text-muted-foreground transition-colors hover:text-foreground">Work</a>

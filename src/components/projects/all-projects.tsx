@@ -27,10 +27,11 @@ export const AllProjects = () => {
 
   return (
     <div className="space-y-10">
+      {/* Segmented pill tray — tonal depth instead of bottom border */}
       <div
         role="tablist"
         aria-label="Filter projects by category"
-        className="flex flex-wrap items-center gap-2 border-b border-border pb-6"
+        className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-surface p-1.5 sm:rounded-full"
       >
         {categories.map((category) => {
           const count =
@@ -47,17 +48,17 @@ export const AllProjects = () => {
               aria-selected={isSelected}
               onClick={() => setActive(category)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[13.5px] font-medium transition-colors",
+                "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-all",
                 isSelected
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
+                  ? "bg-card text-foreground shadow-[0_1px_3px_rgba(20,20,19,0.08)]"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               <span>{category}</span>
               <span
                 className={cn(
                   "font-mono text-[11px]",
-                  isSelected ? "opacity-75" : "text-muted-foreground/70"
+                  isSelected ? "text-signal" : "text-muted-foreground/70"
                 )}
               >
                 {count}

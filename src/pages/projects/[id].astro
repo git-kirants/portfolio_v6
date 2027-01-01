@@ -21,6 +21,9 @@ export const getStaticPaths = () =>
   })
 
 const { project, prevProject, nextProject } = Astro.props
+const hasDevLog = project.devLog.length > 0
+const navBandClass = hasDevLog ? "bg-surface" : "bg-background"
+const navCardClass = hasDevLog ? "bg-card" : "bg-surface"
 ---
 
 <Layout
@@ -35,15 +38,15 @@ const { project, prevProject, nextProject } = Astro.props
     <ProjectDevLog project={project} />
 
     <!-- Previous / Next navigation -->
-    <div class="border-t border-border">
+    <div class={navBandClass}>
       <nav
         aria-label="Project navigation"
-        class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16"
+        class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20"
       >
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <a
             href={`/projects/${prevProject.id}`}
-            class="surface-card group flex flex-col gap-2 rounded-2xl border border-border bg-card p-6 hover:border-foreground/20"
+            class={`surface-card group flex flex-col gap-2 rounded-2xl p-6 ${navCardClass}`}
           >
             <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
               <IconArrowLeft size={14} stroke={1.75} className="transition-transform group-hover:-translate-x-0.5" />
@@ -59,7 +62,7 @@ const { project, prevProject, nextProject } = Astro.props
 
           <a
             href={`/projects/${nextProject.id}`}
-            class="surface-card group flex flex-col items-end gap-2 rounded-2xl border border-border bg-card p-6 text-right hover:border-foreground/20"
+            class={`surface-card group flex flex-col items-end gap-2 rounded-2xl p-6 text-right ${navCardClass}`}
           >
             <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
               Next project
