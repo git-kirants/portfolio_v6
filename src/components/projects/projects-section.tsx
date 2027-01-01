@@ -8,10 +8,10 @@ export const ProjectsSection = () => {
   const secondary = featured.slice(1, 3)
 
   return (
-    <section id="work" className="border-t border-border py-24 md:py-32">
+    <section id="work" className="bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mb-14 flex flex-col items-start justify-between gap-6 md:mb-16 md:flex-row md:items-end">
-          <div className="space-y-3">
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+          <div className="space-y-2.5">
             <p className="text-[13px] font-medium text-muted-foreground">
               Selected work
             </p>

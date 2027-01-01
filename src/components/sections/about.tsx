@@ -11,9 +11,9 @@ const facts = [
 
 export const About = () => {
   return (
-    <section id="about" className="border-t border-border py-24 md:py-32">
+    <section id="about" className="bg-background py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <p className="mb-10 text-[13px] font-medium text-muted-foreground">
+        <p className="mb-8 text-[13px] font-medium text-muted-foreground">
           About
         </p>
 
@@ -52,16 +52,16 @@ export const About = () => {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
-            className="md:col-span-5"
+            className="rounded-3xl bg-surface p-6 md:col-span-5 md:p-8"
           >
-            <p className="mb-3 text-[12.5px] font-medium text-muted-foreground">
+            <p className="mb-5 text-[12.5px] font-medium text-muted-foreground">
               At a glance
             </p>
-            <dl className="divide-y divide-border border-t border-b border-border">
+            <dl className="space-y-4">
               {facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="flex items-baseline justify-between gap-4 py-3.5 text-[14px]"
+                  className="flex items-baseline justify-between gap-4 text-[14px]"
                 >
                   <dt className="text-muted-foreground">{fact.label}</dt>
                   <dd className="text-right font-medium text-foreground">

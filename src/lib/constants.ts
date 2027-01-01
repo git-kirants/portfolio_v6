@@ -183,7 +183,7 @@ export const portfolioProjects: ProjectProps[] = [
       "Per-user Kubernetes namespace isolation with ephemeral K8s Secrets",
       "Real-time scan progress via Server-Sent Events over Redis pub/sub",
     ],
-    imageUrl: "/imgs/projects/hashsecured.png",
+    imageUrl: "/imgs/projects/hashsecured.webp",
     techStack: [
       "Next.js",
       "TypeScript",
@@ -260,7 +260,7 @@ export const portfolioProjects: ProjectProps[] = [
     featured: true,
     description:
       "Full-stack platform connecting homeowners with verified service providers for plumbing, electrical, and maintenance work. Features role-based access for tenants, providers, and admins, live service tracking, and secure authentication.",
-    imageUrl: "/imgs/projects/homefix.png",
+    imageUrl: "/imgs/projects/homefix.webp",
     techStack: ["Django", "Python", "MySQL", "JavaScript"],
     liveDemoUrl: "#",
     sourceCodeUrl: "https://github.com/git-kirants/django-homefix",
@@ -321,7 +321,7 @@ export const portfolioProjects: ProjectProps[] = [
     featured: true,
     description:
       "Augmented reality application for simulating PC assembly and hardware troubleshooting. Guides users step-by-step with real-time error feedback, built with Unity 2022, ARCore, C#, and custom Blender 3D models.",
-    imageUrl: "/imgs/projects/portfolio-reviveLab.png",
+    imageUrl: "/imgs/projects/revivelab.webp",
     techStack: ["Unity", "C#", "ARCore", "Blender"],
     liveDemoUrl: "#",
     sourceCodeUrl: "https://github.com/git-kirants/reviveLAB",
@@ -345,7 +345,7 @@ export const portfolioProjects: ProjectProps[] = [
     year: "2024",
     description:
       "A browser-based jigsaw puzzle built for the INFINIA 2024 treasure hunt event. Players solve tiered puzzles to uncover clues for event locations — lightweight vanilla HTML, CSS, and JavaScript deployed on Vercel.",
-    imageUrl: "/imgs/projects/portfolio-puzzlerapp.png",
+    imageUrl: "/imgs/projects/puzzler.webp",
     techStack: ["HTML", "CSS", "JavaScript", "Vercel"],
     liveDemoUrl: "https://puzzlerjigsaw.vercel.app",
     sourceCodeUrl: "https://github.com/git-kirants/puzzlerjigsaw",
@@ -369,7 +369,7 @@ export const portfolioProjects: ProjectProps[] = [
     year: "2024",
     description:
       "A desktop utility that fetches curated high-resolution wallpapers from the Unsplash API and lets users apply them directly as their desktop background. Built with Python, Tkinter, and cx_Freeze.",
-    imageUrl: "/imgs/projects/portfolio-splashpaper.png",
+    imageUrl: "/imgs/projects/splashpaper.webp",
     techStack: ["Python", "Tkinter", "cx_Freeze", "Unsplash API"],
     liveDemoUrl: "https://github.com/git-kirants/SplashPaper/releases",
     sourceCodeUrl: "https://github.com/git-kirants/SplashPaper",
@@ -393,7 +393,7 @@ export const portfolioProjects: ProjectProps[] = [
     year: "2025",
     description:
       "A responsive corporate website built with Next.js, Tailwind CSS, and Framer Motion — focused on crisp layout hierarchy, smooth motion choreography, and fast page loads.",
-    imageUrl: "/imgs/projects/grapesgenix.png",
+    imageUrl: "/imgs/projects/grapesgenix.webp",
     techStack: ["Next.js", "Tailwind CSS", "Framer Motion"],
     liveDemoUrl: "https://grapesgenix.com",
     sourceCodeUrl: "https://github.com/git-kirants/grapesgenixwebsite",

@@ -4,7 +4,10 @@ import { educationItem, siteConfig } from "@/lib/constants"
 
 export const HeroSection = () => {
   return (
-    <section id="home" className="relative pt-32 pb-20 md:pt-44 md:pb-28">
+    <section
+      id="home"
+      className="relative bg-background pt-32 pb-20 md:pt-44 md:pb-24"
+    >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-4xl">
           <motion.p
@@ -14,7 +17,7 @@ export const HeroSection = () => {
             className="mb-7 text-[13.5px] font-medium text-muted-foreground"
           >
             {siteConfig.role} at {siteConfig.company}
-            <span className="mx-2 text-border">·</span>
+            <span className="mx-2 text-muted-foreground/40">·</span>
             {siteConfig.location}
           </motion.p>
 
@@ -60,7 +63,7 @@ export const HeroSection = () => {
               href={siteConfig.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-border bg-card px-5 text-[14px] font-medium text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.03)] transition-colors hover:border-foreground/25 hover:bg-secondary/70"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-surface px-5 text-[14px] font-medium text-foreground transition-colors hover:bg-accent"
             >
               <span>View resume</span>
               <IconArrowUpRight className="h-4 w-4 text-muted-foreground" stroke={1.75} />
@@ -74,18 +77,18 @@ export const HeroSection = () => {
           </motion.div>
         </div>
 
-        {/* Calm hairline summary band */}
+        {/* Tonal summary cards using proximity & figure-ground instead of divider lines */}
         <motion.dl
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-20 grid grid-cols-1 gap-8 border-t border-border pt-8 sm:grid-cols-3 md:mt-28 md:gap-12"
+          className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3 md:mt-24 md:gap-5"
         >
-          <div className="space-y-1">
+          <div className="space-y-1.5 rounded-2xl bg-surface p-6">
             <dt className="text-[12.5px] font-medium text-muted-foreground">
               Currently
             </dt>
-            <dd className="text-[15px] font-medium text-foreground">
+            <dd className="text-[15.5px] font-medium text-foreground">
               {siteConfig.company}
             </dd>
             <dd className="text-[13.5px] text-muted-foreground">
@@ -93,11 +96,11 @@ export const HeroSection = () => {
             </dd>
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1.5 rounded-2xl bg-surface p-6">
             <dt className="text-[12.5px] font-medium text-muted-foreground">
               Focus areas
             </dt>
-            <dd className="text-[15px] font-medium text-foreground">
+            <dd className="text-[15.5px] font-medium text-foreground">
               DevSecOps &amp; Full-Stack
             </dd>
             <dd className="text-[13.5px] text-muted-foreground">
@@ -105,11 +108,11 @@ export const HeroSection = () => {
             </dd>
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1.5 rounded-2xl bg-surface p-6">
             <dt className="text-[12.5px] font-medium text-muted-foreground">
               Education
             </dt>
-            <dd className="text-[15px] font-medium text-foreground">
+            <dd className="text-[15.5px] font-medium text-foreground">
               B.Tech, 2025 ·{" "}
               <span className="font-mono text-[13px] font-normal">
                 {educationItem.score}

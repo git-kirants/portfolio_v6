@@ -6,7 +6,7 @@ export const ProjectDevLog = ({ project }: { project: ProjectProps }) => {
   }
 
   return (
-    <section className="border-t border-border py-20 md:py-28">
+    <section className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
@@ -22,14 +22,14 @@ export const ProjectDevLog = ({ project }: { project: ProjectProps }) => {
             </p>
           </div>
 
-          <div className="divide-y divide-border border-t border-border lg:col-span-8">
+          <div className="space-y-5 lg:col-span-8">
             {project.devLog.map((entry) => (
               <article
                 key={`${entry.iteration}-${entry.date}`}
-                className="space-y-5 py-9 first:pt-6"
+                className="space-y-5 rounded-2xl bg-surface p-6 md:p-8"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="rounded-full bg-secondary px-3 py-0.5 font-mono text-[11.5px] font-medium text-foreground">
+                  <span className="rounded-full bg-card px-3 py-0.5 font-mono text-[11.5px] font-medium text-foreground">
                     {entry.iteration}
                   </span>
                   <span className="font-mono text-[12px] text-muted-foreground">
@@ -46,7 +46,7 @@ export const ProjectDevLog = ({ project }: { project: ProjectProps }) => {
                   </p>
                 </div>
 
-                <div className="space-y-1.5 border-l-2 border-signal/60 pl-4">
+                <div className="space-y-1.5 rounded-xl bg-card/80 p-4 md:p-5">
                   <p className="text-[12.5px] font-medium text-signal">
                     Resolution
                   </p>
