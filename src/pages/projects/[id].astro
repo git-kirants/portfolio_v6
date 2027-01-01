@@ -22,7 +22,8 @@ export const getStaticPaths = () =>
 
 const { project, prevProject, nextProject } = Astro.props
 const hasDevLog = project.devLog.length > 0
-const navBandClass = hasDevLog ? "layer-band" : "bg-background"
+const navBandClass = hasDevLog ? "bg-surface" : "bg-background"
+const navCardClass = hasDevLog ? "bg-card" : "bg-surface"
 ---
 
 <Layout
@@ -36,21 +37,22 @@ const navBandClass = hasDevLog ? "layer-band" : "bg-background"
     <ProjectCaseStudy project={project} />
     <ProjectDevLog project={project} />
 
+    <!-- Previous / Next navigation -->
     <div class={navBandClass}>
       <nav
         aria-label="Project navigation"
         class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20"
       >
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <a
             href={`/projects/${prevProject.id}`}
-            class="layer-card layer-card-interactive group flex flex-col gap-2 rounded-[1.25rem] p-6"
+            class={`surface-card group flex flex-col gap-2 rounded-2xl p-6 ${navCardClass}`}
           >
-            <span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground">
-              <IconArrowLeft size={14} stroke={1.85} />
+            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+              <IconArrowLeft size={14} stroke={1.75} className="transition-transform group-hover:-translate-x-0.5" />
               Previous project
             </span>
-            <span class="font-display text-2xl font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover:text-accent-cobalt">
+            <span class="font-serif text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors group-hover:text-signal">
               {prevProject.heading}
             </span>
             <span class="text-[13.5px] text-muted-foreground">
@@ -60,13 +62,13 @@ const navBandClass = hasDevLog ? "layer-band" : "bg-background"
 
           <a
             href={`/projects/${nextProject.id}`}
-            class="layer-card layer-card-interactive group flex flex-col items-end gap-2 rounded-[1.25rem] p-6 text-right"
+            class={`surface-card group flex flex-col items-end gap-2 rounded-2xl p-6 text-right ${navCardClass}`}
           >
-            <span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground">
+            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
               Next project
-              <IconArrowRight size={14} stroke={1.85} />
+              <IconArrowRight size={14} stroke={1.75} className="transition-transform group-hover:translate-x-0.5" />
             </span>
-            <span class="font-display text-2xl font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover:text-accent-cobalt">
+            <span class="font-serif text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors group-hover:text-signal">
               {nextProject.heading}
             </span>
             <span class="text-[13.5px] text-muted-foreground">

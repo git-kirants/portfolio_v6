@@ -25,6 +25,6 @@ export const BrandLogo = ({
       <line x1="18.5" y1="18.5" x2="18.5" y2="45.5" />
       <path d="M39.5 18.5 L20.5 32 L35.5 45.5" />
     </g>
-    <circle cx="46.5" cy="45" r="4.1" className="fill-accent-cobalt" />
+    <circle cx="46.5" cy="45" r="4.1" className="fill-signal" />
   </svg>
 )

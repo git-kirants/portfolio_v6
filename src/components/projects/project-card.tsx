@@ -3,14 +3,16 @@ import {
   IconArrowUpRight,
   IconBrandGithub,
 } from "@tabler/icons-react"
+import { motion } from "framer-motion"
 import type { ProjectProps } from "@/lib/constants"
 
 export const ProjectCard = ({
   project,
+  index,
   variant = "default",
 }: {
   project: ProjectProps
-  index?: number
+  index: number
   variant?: "featured" | "default"
 }) => {
   const {
@@ -37,7 +39,12 @@ export const ProjectCard = ({
 
   if (variant === "featured") {
     return (
-      <article className="layer-card layer-card-interactive group grid grid-cols-1 overflow-hidden rounded-[1.25rem] md:grid-cols-12">
+      <motion.article
+        initial={false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="surface-card group grid grid-cols-1 overflow-hidden rounded-3xl bg-card md:grid-cols-12"
+      >
         <a
           href={`/projects/${id}`}
           aria-label={`View ${heading} case study`}
@@ -49,29 +56,24 @@ export const ProjectCard = ({
             loading="eager"
             decoding="async"
             style={{ viewTransitionName: `project-image-${id}` }}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </a>
 
-        <div className="flex flex-col p-7 md:col-span-7 md:p-10">
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-accent-cobalt-soft px-2.5 py-0.5 text-[12px] font-medium text-accent-cobalt">
-                Featured
-              </span>
-              <span className="text-[13px] font-medium text-muted-foreground">
-                {category}
-              </span>
-            </div>
-            <span className="font-mono text-[12px] text-muted-foreground">
-              {year}
+        <div className="flex flex-col p-7 md:col-span-7 md:p-10 lg:p-12">
+          <div className="mb-5 flex items-center justify-between gap-4 text-[13px] text-muted-foreground">
+            <span>
+              <span className="font-medium text-signal">Featured</span>
+              <span className="mx-2 text-muted-foreground/40">·</span>
+              {category}
             </span>
+            <span className="font-mono text-[12px]">{year}</span>
           </div>
 
           <a href={`/projects/${id}`} className="group/title w-fit">
             <h3
               style={{ viewTransitionName: `project-heading-${id}` }}
-              className="font-display text-3xl font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover/title:text-accent-cobalt sm:text-4xl"
+              className="font-serif text-3xl font-normal tracking-[-0.025em] text-foreground transition-colors group-hover/title:text-signal sm:text-4xl"
             >
               {heading}
             </h3>
@@ -81,17 +83,17 @@ export const ProjectCard = ({
             {subheading}
           </p>
 
-          <p className="mt-4 max-w-[56ch] text-[15px] leading-[1.68] text-muted-foreground">
+          <p className="mt-5 max-w-[54ch] text-[15px] leading-[1.68] text-muted-foreground">
             {description}
           </p>
 
           {highlights && highlights.length > 0 && (
-            <ul className="mt-5 space-y-1.5 text-[14px] text-foreground/90">
+            <ul className="mt-5 space-y-1.5 text-[14px] text-foreground/85">
               {highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-cobalt"
+                    className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-signal"
                   />
                   <span>{item}</span>
                 </li>
@@ -99,33 +101,36 @@ export const ProjectCard = ({
             </ul>
           )}
 
-          <div className="mt-6 mb-7 flex flex-wrap gap-1.5">
+          <div className="mt-6 mb-8 flex flex-wrap gap-1.5">
             {visibleTags.map((tech) => (
               <span
                 key={tech}
-                className="layer-well rounded-lg px-2.5 py-1 text-[12px] font-medium text-foreground/85"
+                className="rounded-lg bg-surface px-2.5 py-1 text-[12px] font-medium text-foreground/80"
               >
                 {tech}
               </span>
             ))}
             {extraTags > 0 && (
-              <span className="layer-well rounded-lg px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+              <span className="rounded-lg bg-surface px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
                 +{extraTags}
               </span>
             )}
           </div>
 
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-1">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
             <a
               href={`/projects/${id}`}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-accent-cobalt hover:text-accent-cobalt-ink"
+              className="group/cta inline-flex items-center gap-2 text-[14px] font-medium text-foreground transition-colors hover:text-signal"
             >
               <span>
                 {hasDevLog
-                  ? `Read case study and dev log (${devLog.length})`
+                  ? `Read case study & dev log (${devLog.length})`
                   : "Read case study"}
               </span>
-              <IconArrowRight className="h-4 w-4" stroke={1.85} />
+              <IconArrowRight
+                className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5"
+                stroke={1.75}
+              />
             </a>
 
             <div className="flex items-center gap-2">
@@ -135,9 +140,9 @@ export const ProjectCard = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${heading} source code on GitHub`}
-                  className="layer-well inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
                 >
-                  <IconBrandGithub className="h-4 w-4" stroke={1.8} />
+                  <IconBrandGithub className="h-4 w-4" stroke={1.75} />
                 </a>
               )}
               {hasLive && (
@@ -146,21 +151,26 @@ export const ProjectCard = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${heading} live site`}
-                  className="inline-flex h-9 items-center gap-1 rounded-full bg-accent-teal-soft px-3.5 text-[13px] font-medium text-accent-teal transition-opacity hover:opacity-85"
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-background px-3.5 text-[13px] font-medium text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/70"
                 >
                   <span>Live</span>
-                  <IconArrowUpRight className="h-3.5 w-3.5" stroke={1.9} />
+                  <IconArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" stroke={1.75} />
                 </a>
               )}
             </div>
           </div>
         </div>
-      </article>
+      </motion.article>
     )
   }
 
   return (
-    <article className="layer-card layer-card-interactive group flex h-full flex-col overflow-hidden rounded-[1.25rem]">
+    <motion.article
+      initial={false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2), ease: "easeOut" }}
+      className="surface-card group flex h-full flex-col overflow-hidden rounded-3xl bg-card"
+    >
       <a
         href={`/projects/${id}`}
         aria-label={`View ${heading} case study`}
@@ -172,16 +182,14 @@ export const ProjectCard = ({
           loading="lazy"
           decoding="async"
           style={{ viewTransitionName: `project-image-${id}` }}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </a>
 
-      <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 flex items-center justify-between gap-2 text-[12.5px]">
-          <span className="font-medium text-accent-cobalt">{category}</span>
-          <span className="font-mono text-[11.5px] text-muted-foreground">
-            {year}
-          </span>
+      <div className="flex flex-1 flex-col p-6 md:p-7">
+        <div className="mb-3 flex items-center justify-between gap-2 text-[12.5px] text-muted-foreground">
+          <span>{category}</span>
+          <span className="font-mono text-[11.5px]">{year}</span>
         </div>
 
         <div className="flex items-start justify-between gap-3">
@@ -189,7 +197,7 @@ export const ProjectCard = ({
             <a href={`/projects/${id}`} className="group/title">
               <h3
                 style={{ viewTransitionName: `project-heading-${id}` }}
-                className="font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover/title:text-accent-cobalt"
+                className="font-serif text-[1.6rem] font-normal leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover/title:text-signal"
               >
                 {heading}
               </h3>
@@ -206,9 +214,9 @@ export const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${heading} source code on GitHub`}
-                className="layer-well inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <IconBrandGithub className="h-4 w-4" stroke={1.8} />
+                <IconBrandGithub className="h-4 w-4" stroke={1.75} />
               </a>
             )}
             {hasLive && (
@@ -217,29 +225,29 @@ export const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${heading} live site`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent-teal-soft text-accent-teal transition-opacity hover:opacity-85"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <IconArrowUpRight className="h-4 w-4" stroke={1.9} />
+                <IconArrowUpRight className="h-4 w-4" stroke={1.75} />
               </a>
             )}
           </div>
         </div>
 
-        <p className="mt-3 line-clamp-2 text-[14px] leading-[1.62] text-muted-foreground">
+        <p className="mt-3.5 line-clamp-2 text-[14px] leading-[1.65] text-muted-foreground">
           {description}
         </p>
 
-        <div className="mt-5 mb-5 flex flex-wrap gap-1.5">
+        <div className="mt-5 mb-6 flex flex-wrap gap-1.5">
           {visibleTags.map((tech) => (
             <span
               key={tech}
-              className="layer-well rounded-lg px-2.5 py-0.5 text-[12px] font-medium text-foreground/85"
+              className="rounded-lg bg-surface px-2.5 py-0.5 text-[12px] font-medium text-foreground/80"
             >
               {tech}
             </span>
           ))}
           {extraTags > 0 && (
-            <span className="layer-well rounded-lg px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="rounded-lg bg-surface px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
               +{extraTags}
             </span>
           )}
@@ -248,15 +256,18 @@ export const ProjectCard = ({
         <div className="mt-auto pt-1">
           <a
             href={`/projects/${id}`}
-            className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground transition-colors hover:text-accent-cobalt"
+            className="group/cta inline-flex items-center gap-1.5 text-[13.5px] font-medium text-foreground transition-colors hover:text-signal"
           >
             <span>
-              {hasDevLog ? "Case study and dev log" : "Read case study"}
+              {hasDevLog ? `Case study & dev log` : "Read case study"}
             </span>
-            <IconArrowRight className="h-3.5 w-3.5" stroke={1.9} />
+            <IconArrowRight
+              className="h-3.5 w-3.5 transition-transform group-hover/cta:translate-x-0.5"
+              stroke={1.75}
+            />
           </a>
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }

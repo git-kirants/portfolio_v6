@@ -40,44 +40,47 @@ export const Navbar = ({
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-200",
         scrolled
-          ? "bg-card/85 shadow-[0_1px_0_rgba(15,23,42,0.08),0_8px_24px_-16px_rgba(15,23,42,0.18)] backdrop-blur-xl dark:bg-background/85 dark:shadow-[0_1px_0_rgba(255,255,255,0.07),0_10px_28px_-18px_rgba(0,0,0,0.65)]"
+          ? "bg-background/88 shadow-[0_1px_0_rgba(20,20,19,0.06)] backdrop-blur-lg dark:shadow-[0_1px_0_rgba(255,255,255,0.06)]"
           : "bg-transparent",
         className
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+        {/* Brand mark + Wordmark */}
         <a
           href="/#home"
-          className="inline-flex items-center gap-2.5 rounded-md font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex items-center gap-2.5 rounded-sm font-serif text-[1.15rem] font-medium tracking-[-0.025em] text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <BrandLogo size={26} />
           <span>{siteConfig.name}</span>
         </a>
 
+        {/* Desktop Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="layer-well hidden items-center gap-0.5 rounded-full p-1 md:flex"
+          className="hidden items-center gap-1 md:flex"
         >
           {navItems.map((navItem) => (
             <a
               key={navItem.name}
               href={navItem.link}
-              className="rounded-full px-3.5 py-1.5 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground hover:shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
+              className="rounded-full px-3.5 py-1.5 text-[13.5px] font-normal text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
             >
               {navItem.name}
             </a>
           ))}
         </nav>
 
+        {/* Actions */}
         <div className="flex items-center gap-2">
           <a
             href={siteConfig.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="layer-card hidden items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:text-accent-cobalt sm:inline-flex"
+            className="hidden items-center gap-1 rounded-full border border-border bg-card px-3.5 py-1.5 text-[13px] font-medium text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.03)] transition-colors hover:border-foreground/25 hover:bg-secondary/70 sm:inline-flex"
           >
             <span>Resume</span>
-            <IconArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" stroke={1.9} />
+            <IconArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" stroke={1.75} />
           </a>
 
           <ThemeToggle />
@@ -87,29 +90,30 @@ export const Navbar = ({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="layer-card inline-flex h-8 w-8 items-center justify-center rounded-full text-foreground md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-secondary md:hidden"
           >
             {mobileOpen ? (
-              <IconX className="h-4 w-4" stroke={1.85} />
+              <IconX className="h-4 w-4" stroke={1.75} />
             ) : (
-              <IconMenu2 className="h-4 w-4" stroke={1.85} />
+              <IconMenu2 className="h-4 w-4" stroke={1.75} />
             )}
           </button>
         </div>
       </div>
 
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="bg-card/95 px-5 py-4 shadow-[0_16px_36px_-14px_rgba(15,23,42,0.22)] backdrop-blur-xl md:hidden"
+          className="bg-surface/95 px-5 py-4 shadow-[0_12px_32px_-12px_rgba(20,20,19,0.12)] backdrop-blur-lg md:hidden"
         >
-          <div className="mx-auto flex max-w-6xl flex-col gap-1">
+          <div className="mx-auto flex max-w-6xl flex-col gap-0.5">
             {navItems.map((navItem) => (
               <a
                 key={navItem.name}
                 href={navItem.link}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-well hover:text-foreground"
+                className="rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 {navItem.name}
               </a>
@@ -119,10 +123,10 @@ export const Navbar = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-accent-cobalt px-4 py-2.5 text-sm font-medium text-accent-cobalt-ink transition-colors hover:bg-accent-cobalt-hover"
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
             >
-              <span>Download resume</span>
-              <IconArrowUpRight className="h-4 w-4" stroke={1.85} />
+              <span>Download Resume</span>
+              <IconArrowUpRight className="h-4 w-4 text-muted-foreground" stroke={1.75} />
             </a>
           </div>
         </nav>

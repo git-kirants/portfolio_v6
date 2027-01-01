@@ -1,4 +1,5 @@
 import { skillCategories } from "@/lib/constants"
+import { motion } from "framer-motion"
 import {
   IconBolt,
   IconBox,
@@ -61,56 +62,53 @@ const iconMap: Record<string, TablerIcon> = {
   IconBox,
 }
 
-const categoryTint: Record<string, string> = {
-  Languages: "bg-accent-cobalt-soft text-accent-cobalt",
-  Frontend: "bg-accent-teal-soft text-accent-teal",
-  "Backend & Data": "bg-accent-cobalt-soft text-accent-cobalt",
-  "DevOps & Tools": "bg-accent-teal-soft text-accent-teal",
-}
-
 export const Skills = () => {
   return (
-    <section id="skills" className="layer-band py-20 md:py-28">
+    <section id="skills" className="bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <h2 className="mb-10 font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl md:mb-14">
-          Technologies I reach for
-        </h2>
+        <div className="mb-12 space-y-2.5 md:mb-16">
+          <p className="text-[13px] font-medium text-muted-foreground">
+            Skills &amp; tooling
+          </p>
+          <h2 className="font-serif text-3xl font-normal tracking-[-0.025em] text-foreground sm:text-4xl md:text-[2.75rem]">
+            Technologies I reach for
+          </h2>
+        </div>
 
+        {/* Gestalt proximity 2x2 grid of borderless elevated cards */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {skillCategories.map((category) => (
             <div
               key={category.name}
-              className="layer-card space-y-5 rounded-[1.25rem] p-6 md:p-8"
+              className="surface-card space-y-5 rounded-3xl bg-card p-6 md:p-8"
             >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-foreground">
-                  {category.name}
-                </h3>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 font-mono text-[11.5px] font-medium ${
-                    categoryTint[category.name] ?? "bg-well text-muted-foreground"
-                  }`}
-                >
-                  {category.items.length}
-                </span>
-              </div>
+              <h3 className="text-[13.5px] font-semibold tracking-[-0.01em] text-foreground">
+                {category.name}
+              </h3>
 
               <div className="flex flex-wrap gap-2">
-                {category.items.map((skill) => {
+                {category.items.map((skill, idx) => {
                   const Icon = iconMap[skill.icon] ?? IconBrandTabler
 
                   return (
-                    <span
+                    <motion.span
                       key={skill.name}
-                      className="layer-well inline-flex cursor-default items-center gap-2 rounded-lg px-3 py-1.5 text-[13.5px] font-medium text-foreground"
+                      initial={false}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.2,
+                        delay: idx * 0.015,
+                        ease: "easeOut",
+                      }}
+                      className="group inline-flex cursor-default items-center gap-2 rounded-xl bg-surface px-3.5 py-2 text-[13.5px] text-foreground transition-colors hover:bg-accent"
                     >
                       <Icon
                         size={15}
-                        stroke={1.7}
-                        className="text-muted-foreground"
+                        stroke={1.6}
+                        className="text-muted-foreground transition-colors group-hover:text-foreground"
                       />
                       <span>{skill.name}</span>
-                    </span>
+                    </motion.span>
                   )
                 })}
               </div>

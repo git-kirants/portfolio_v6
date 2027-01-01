@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { motion } from "framer-motion"
 import {
   IconArrowUpRight,
   IconCheck,
@@ -21,78 +22,89 @@ export const Contact = () => {
   }
 
   return (
-    <section id="contact" className="layer-band py-20 md:py-28">
+    <section id="contact" className="bg-surface py-24 md:py-36">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="anchor-panel rounded-[1.5rem] p-8 sm:p-12 md:p-16">
-          <div className="max-w-3xl space-y-6">
-            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-slate-50 sm:text-5xl">
-              Let&apos;s build something useful together.
+        <motion.div
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="max-w-3xl space-y-8"
+        >
+          <p className="text-[13px] font-medium text-muted-foreground">
+            Contact
+          </p>
+
+          <div className="space-y-4">
+            <h2 className="font-serif text-4xl font-normal leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl md:text-[3.75rem]">
+              Let&apos;s build something{" "}
+              <em className="italic">thoughtful</em> together
+              <span className="text-signal">.</span>
             </h2>
-            <p className="max-w-[52ch] text-[1.05rem] leading-[1.68] text-slate-300">
+            <p className="max-w-[50ch] text-[1.05rem] leading-[1.65] text-muted-foreground">
               Open to full-time engineering roles, freelance builds, and
               interesting technical collaborations.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-blue-500 px-6 text-[14.5px] font-medium text-white shadow-[0_8px_22px_-6px_rgba(59,130,246,0.6)] transition-colors hover:bg-blue-400"
-              >
-                <IconMail className="h-4 w-4" stroke={1.85} />
-                <span>{siteConfig.email}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                aria-label="Copy email address"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-white/10 px-5 text-[14px] font-medium text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur transition-colors hover:bg-white/16"
-              >
-                {copied ? (
-                  <>
-                    <IconCheck className="h-4 w-4 text-teal-300" stroke={2.1} />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <IconCopy className="h-4 w-4 text-slate-300" stroke={1.8} />
-                    <span>Copy email</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 pt-5">
-              <a
-                href={siteConfig.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[14px] font-medium text-slate-300 transition-colors hover:text-white"
-              >
-                <span>GitHub</span>
-                <IconArrowUpRight className="h-3.5 w-3.5" stroke={1.85} />
-              </a>
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[14px] font-medium text-slate-300 transition-colors hover:text-white"
-              >
-                <span>LinkedIn</span>
-                <IconArrowUpRight className="h-3.5 w-3.5" stroke={1.85} />
-              </a>
-              <a
-                href={siteConfig.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[14px] font-medium text-slate-300 transition-colors hover:text-white"
-              >
-                <span>Resume</span>
-                <IconArrowUpRight className="h-3.5 w-3.5" stroke={1.85} />
-              </a>
-            </div>
           </div>
-        </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-[14.5px] font-medium text-primary-foreground transition-opacity hover:opacity-88"
+            >
+              <IconMail className="h-4 w-4" stroke={1.75} />
+              <span>{siteConfig.email}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-card px-5 text-[14px] font-medium text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.04)] transition-colors hover:bg-accent"
+            >
+              {copied ? (
+                <>
+                  <IconCheck className="h-4 w-4 text-signal" stroke={2} />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <IconCopy className="h-4 w-4 text-muted-foreground" stroke={1.75} />
+                  <span>Copy email</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 pt-4">
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-[14px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span>GitHub</span>
+              <IconArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke={1.75} />
+            </a>
+            <a
+              href={siteConfig.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-[14px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span>LinkedIn</span>
+              <IconArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke={1.75} />
+            </a>
+            <a
+              href={siteConfig.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-[14px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span>Resume</span>
+              <IconArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke={1.75} />
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
