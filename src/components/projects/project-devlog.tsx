@@ -1,73 +1,64 @@
-import { motion } from "framer-motion";
-import type { ProjectProps } from "@/lib/constants";
+import type { ProjectProps } from "@/lib/constants"
 
 export const ProjectDevLog = ({ project }: { project: ProjectProps }) => {
-  return (
-    <div className="max-w-6xl mx-auto px-4 md:px-6 pb-24 md:pb-32">
-      <div className="grid md:grid-cols-3 gap-12 md:gap-24">
-        <div className="flex flex-col gap-4 mb-16 md:sticky md:top-24 h-fit">
-          <span className="text-muted-foreground font-mono text-sm tracking-widest uppercase">
-            / DEV LOG
-          </span>
-          <div className="h-1 w-12 bg-primary"></div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
-            Engineering<br className="hidden md:block"/> Process
-          </h2>
-          <p className="text-sm text-zinc-500 max-w-xs leading-relaxed">
-            A chronological log of technical challenges, decisions, and solutions encountered during development.
-          </p>
-        </div>
+  if (project.devLog.length === 0) {
+    return null
+  }
 
-        <div className="md:col-span-2 flex flex-col gap-12">
-          {project.devLog.map((entry, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08, duration: 0.4 }}
-              className="flex flex-col gap-6 group"
-            >
-              <div className="flex flex-col gap-4">
-                {/* Entry header row */}
-                <div className="flex items-center gap-4">
-                  <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest bg-zinc-900/50 px-2 py-1 rounded">
+  return (
+    <section className="border-t border-border py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <p className="text-[13px] font-medium text-muted-foreground">
+              Engineering log
+            </p>
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.025em] text-foreground md:text-[2.25rem]">
+              Process &amp; tradeoffs
+            </h2>
+            <p className="max-w-xs text-[14.5px] leading-[1.65] text-muted-foreground">
+              A chronological log of real challenges, decisions, and fixes
+              encountered while building {project.heading}.
+            </p>
+          </div>
+
+          <div className="divide-y divide-border border-t border-border lg:col-span-8">
+            {project.devLog.map((entry) => (
+              <article
+                key={`${entry.iteration}-${entry.date}`}
+                className="space-y-5 py-9 first:pt-6"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="rounded-full bg-secondary px-3 py-0.5 font-mono text-[11.5px] font-medium text-foreground">
                     {entry.iteration}
                   </span>
-                  <div className="h-px flex-1 bg-zinc-800" />
-                  <span className="text-xs font-mono text-zinc-600">
+                  <span className="font-mono text-[12px] text-muted-foreground">
                     {entry.date}
                   </span>
                 </div>
 
-                {/* Challenge */}
-                <div className="pl-0 md:pl-4 border-l-2 border-transparent group-hover:border-zinc-800 transition-colors">
-                  <p className="text-base md:text-lg text-zinc-300 leading-relaxed font-light">
+                <div className="space-y-1.5">
+                  <p className="text-[12.5px] font-medium text-muted-foreground">
+                    Challenge
+                  </p>
+                  <p className="text-[15.5px] leading-[1.68] text-foreground">
                     {entry.challenge}
                   </p>
                 </div>
 
-                {/* Fix */}
-                <div className="flex gap-4 pl-0 md:pl-4 mt-2">
-                  <div className="w-0.5 bg-primary/40 shrink-0 mt-1.5 h-auto self-stretch" />
-                  <div className="flex flex-col gap-2">
-                    <span className="text-[10px] font-mono text-primary/60 uppercase tracking-widest">
-                      → Solution
-                    </span>
-                    <p className="text-sm md:text-base text-zinc-400 leading-relaxed">
-                      {entry.fix}
-                    </p>
-                  </div>
+                <div className="space-y-1.5 border-l-2 border-signal/60 pl-4">
+                  <p className="text-[12.5px] font-medium text-signal">
+                    Resolution
+                  </p>
+                  <p className="text-[14.5px] leading-[1.7] text-muted-foreground">
+                    {entry.fix}
+                  </p>
                 </div>
-              </div>
-
-              {index !== project.devLog.length - 1 && (
-                <div className="h-px bg-zinc-900 my-4" />
-              )}
-            </motion.div>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
-  );
-};
+    </section>
+  )
+}

@@ -1,21 +1,79 @@
 ---
-import { portfolioProjects } from "@/lib/constants";
-import Layout from "@/layouts/main.astro";
-import { ProjectHero } from "@/components/projects/project-hero";
-import { ProjectDevLog } from "@/components/projects/project-devlog";
+import { portfolioProjects, siteConfig } from "@/lib/constants"
+import Layout from "@/layouts/main.astro"
+import { ProjectHero } from "@/components/projects/project-hero"
+import { ProjectCaseStudy } from "@/components/projects/project-case-study"
+import { ProjectDevLog } from "@/components/projects/project-devlog"
+import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 
 export const getStaticPaths = () =>
-  portfolioProjects.map((project) => ({
-    params: { id: project.id },
-    props: { project },
-  }));
+  portfolioProjects.map((project, index) => {
+    const prevProject =
+      portfolioProjects[
+        (index - 1 + portfolioProjects.length) % portfolioProjects.length
+      ]
+    const nextProject = portfolioProjects[(index + 1) % portfolioProjects.length]
 
-const { project } = Astro.props;
+    return {
+      params: { id: project.id },
+      props: { project, prevProject, nextProject },
+    }
+  })
+
+const { project, prevProject, nextProject } = Astro.props
 ---
 
-<Layout>
+<Layout
+  title={`${project.heading} — Case Study | ${siteConfig.name}`}
+  description={project.description}
+  image={project.imageUrl}
+  type="article"
+>
   <main class="w-full">
     <ProjectHero client:load project={project} />
-    <ProjectDevLog client:visible project={project} />
+    <ProjectCaseStudy project={project} />
+    <ProjectDevLog project={project} />
+
+    <!-- Previous / Next navigation -->
+    <div class="border-t border-border">
+      <nav
+        aria-label="Project navigation"
+        class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16"
+      >
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <a
+            href={`/projects/${prevProject.id}`}
+            class="surface-card group flex flex-col gap-2 rounded-2xl border border-border bg-card p-6 hover:border-foreground/20"
+          >
+            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+              <IconArrowLeft size={14} stroke={1.75} className="transition-transform group-hover:-translate-x-0.5" />
+              Previous project
+            </span>
+            <span class="font-serif text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors group-hover:text-signal">
+              {prevProject.heading}
+            </span>
+            <span class="text-[13.5px] text-muted-foreground">
+              {prevProject.subheading}
+            </span>
+          </a>
+
+          <a
+            href={`/projects/${nextProject.id}`}
+            class="surface-card group flex flex-col items-end gap-2 rounded-2xl border border-border bg-card p-6 text-right hover:border-foreground/20"
+          >
+            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+              Next project
+              <IconArrowRight size={14} stroke={1.75} className="transition-transform group-hover:translate-x-0.5" />
+            </span>
+            <span class="font-serif text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors group-hover:text-signal">
+              {nextProject.heading}
+            </span>
+            <span class="text-[13.5px] text-muted-foreground">
+              {nextProject.subheading}
+            </span>
+          </a>
+        </div>
+      </nav>
+    </div>
   </main>
 </Layout>

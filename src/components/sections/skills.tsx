@@ -1,52 +1,37 @@
-/**
- * @file Skills Component
- * @description Renders a categorized view of technology stack.
- * Optimized for bundle size and hydration performance.
- */
-
-import { techCardsItems } from "@/lib/constants";
-import { motion } from "framer-motion";
-
-/**
- * TREE-SHAKING: Individual Icon Imports
- * To avoid bundling the entire @tabler/icons-react library (multi-megabyte scale),
- * we only import the specific icons used in the skill cards.
- */
+import { skillCategories } from "@/lib/constants"
+import { motion } from "framer-motion"
 import {
-  IconBrandPython,
-  IconBrandTypescript,
-  IconBrandJavascript,
-  IconCoffee,
-  IconCode,
-  IconBrandFlutter,
-  IconBrandReact,
-  IconBrandNextjs,
-  IconBrandTailwind,
-  IconBrandHtml5,
-  IconBrandDjango,
   IconBolt,
-  IconBrandNodejs,
-  IconServer,
-  IconDatabase,
-  IconBrandSupabase,
-  IconBrandFirebase,
-  IconBrandDocker,
-  IconHexagons,
-  IconGitBranch,
-  IconBrandGithub,
-  IconServer2,
-  IconBrandGit,
-  IconBrandFigma,
   IconBox,
+  IconBrandDjango,
+  IconBrandDocker,
+  IconBrandFigma,
+  IconBrandFirebase,
+  IconBrandFlutter,
+  IconBrandGit,
+  IconBrandGithub,
+  IconBrandHtml5,
+  IconBrandJavascript,
+  IconBrandNextjs,
+  IconBrandNodejs,
+  IconBrandPython,
+  IconBrandReact,
+  IconBrandSupabase,
   IconBrandTabler,
-  type TablerIcon
-} from "@tabler/icons-react";
+  IconBrandTailwind,
+  IconBrandTypescript,
+  IconBrandUnity,
+  IconCode,
+  IconCoffee,
+  IconDatabase,
+  IconGitBranch,
+  IconHexagons,
+  IconServer,
+  IconServer2,
+  IconStack2,
+  type TablerIcon,
+} from "@tabler/icons-react"
 
-/**
- * STATIC LOOKUP: Mapping icons from constants
- * Using a static map instead of dynamic string evaluation in the render loop 
- * ensures predictable lookups and better performance.
- */
 const iconMap: Record<string, TablerIcon> = {
   IconBrandPython,
   IconBrandTypescript,
@@ -63,6 +48,7 @@ const iconMap: Record<string, TablerIcon> = {
   IconBrandNodejs,
   IconServer,
   IconDatabase,
+  IconStack2,
   IconBrandSupabase,
   IconBrandFirebase,
   IconBrandDocker,
@@ -72,73 +58,59 @@ const iconMap: Record<string, TablerIcon> = {
   IconServer2,
   IconBrandGit,
   IconBrandFigma,
+  IconBrandUnity,
   IconBox,
-};
-
-const categories = [
-  { name: "Languages", range: [0, 6] },
-  { name: "Frontend", range: [6, 10] },
-  { name: "Backend", range: [10, 17] },
-  { name: "DevOps & Tools", range: [17, 25] },
-];
+}
 
 export const Skills = () => {
   return (
-    <section className="py-16 md:py-32" id="skills">
-      <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <div className="flex flex-col gap-4 mb-12 md:mb-16">
-          <span className="text-muted-foreground font-mono text-xs sm:text-sm tracking-widest uppercase">/ SKILLS</span>
-          <div className="h-1 w-12 bg-primary"></div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-foreground">What I work with</h2>
+    <section id="skills" className="border-t border-border py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mb-14 space-y-3 md:mb-16">
+          <p className="text-[13px] font-medium text-muted-foreground">
+            Skills &amp; tooling
+          </p>
+          <h2 className="font-serif text-3xl font-normal tracking-[-0.025em] text-foreground sm:text-4xl md:text-[2.75rem]">
+            Technologies I reach for
+          </h2>
         </div>
 
-        <div className="space-y-8 md:space-y-12">
-          {categories.map((category, catIdx) => (
-            <div 
+        <div className="divide-y divide-border border-t border-b border-border">
+          {skillCategories.map((category) => (
+            <div
               key={category.name}
-              className={`grid grid-cols-1 md:grid-cols-[160px_1fr] gap-4 md:gap-12 items-start pb-8 md:pb-12 ${
-                catIdx !== categories.length - 1 ? "border-b border-zinc-800/50" : ""
-              }`}
+              className="grid grid-cols-1 items-start gap-5 py-8 md:grid-cols-[240px_1fr] md:gap-12 md:py-9"
             >
               <div className="pt-1">
-                <span className="text-[10px] sm:text-xs font-mono font-medium text-zinc-500 uppercase tracking-[0.2em]">
+                <h3 className="text-[13.5px] font-medium text-muted-foreground">
                   {category.name}
-                </span>
+                </h3>
               </div>
-              
-              <div className="flex flex-wrap gap-2 sm:gap-3">
-                {techCardsItems.slice(category.range[0], category.range[1]).map((skill, idx) => {
-                  const Icon = iconMap[skill.icon] || IconBrandTabler;
-                  
+
+              <div className="flex flex-wrap gap-2">
+                {category.items.map((skill, idx) => {
+                  const Icon = iconMap[skill.icon] ?? IconBrandTabler
+
                   return (
-                    /**
-                     * ANIMATION: Simple and Snappy
-                     * We use a low vertical offset (y: 4) and short duration for 
-                     * an elegant entrance that doesn't obstruct content.
-                     * We use 'animate' instead of 'whileInView' because this component 
-                     * is already deferred via 'client:visible'.
-                     */
-                    <motion.div
+                    <motion.span
                       key={skill.name}
-                      initial={{ opacity: 0, y: 4 }}
+                      initial={false}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ 
+                      transition={{
                         duration: 0.2,
-                        delay: idx * 0.02,
-                        ease: "easeOut"
+                        delay: idx * 0.015,
+                        ease: "easeOut",
                       }}
-                      className="group flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 md:px-4 md:py-2.5 hover:border-zinc-600 hover:bg-zinc-800/60 transition-all cursor-default"
+                      className="group inline-flex cursor-default items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-[13.5px] text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.025)] transition-colors hover:border-foreground/25 hover:bg-secondary/60"
                     >
-                      <Icon 
-                        size={14} 
-                        stroke={1.5} 
-                        className="text-zinc-400 group-hover:text-primary transition-colors sm:size-4" 
+                      <Icon
+                        size={15}
+                        stroke={1.6}
+                        className="text-muted-foreground transition-colors group-hover:text-foreground"
                       />
-                      <span className="text-xs sm:text-sm font-medium text-zinc-300">
-                        {skill.name}
-                      </span>
-                    </motion.div>
-                  );
+                      <span>{skill.name}</span>
+                    </motion.span>
+                  )
                 })}
               </div>
             </div>
@@ -146,5 +118,5 @@ export const Skills = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}

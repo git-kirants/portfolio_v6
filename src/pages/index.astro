@@ -1,17 +1,23 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { HeroSection } from "@/components/sections/hero-section"
-import { Skills } from "@/components/sections/skills"
 import { ProjectsSection } from "@/components/projects/projects-section"
+import { Experience } from "@/components/sections/experience"
+import { Skills } from "@/components/sections/skills"
 import { About } from "@/components/sections/about"
 import { Contact } from "@/components/sections/contact"
+import { siteConfig } from "@/lib/constants"
 ---
 
-<Layout>
+<Layout
+  title={`${siteConfig.name} — Full-Stack & DevSecOps Engineer`}
+  description={siteConfig.description}
+>
   <main class="w-full">
     <HeroSection client:load />
-    <Skills client:visible />
     <ProjectsSection client:visible />
+    <Experience client:visible />
+    <Skills client:visible />
     <About client:visible />
     <Contact client:visible />
   </main>

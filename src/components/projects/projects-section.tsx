@@ -1,48 +1,47 @@
-import { portfolioProjects } from "@/lib/constants";
-import { ProjectCard } from "./project-card";
-import { Button } from "@/components/ui/button";
-import { IconArrowRight } from "@tabler/icons-react";
+import { portfolioProjects } from "@/lib/constants"
+import { ProjectCard } from "./project-card"
+import { IconArrowRight } from "@tabler/icons-react"
 
 export const ProjectsSection = () => {
+  const featured = portfolioProjects.filter((p) => p.featured)
+  const lead = featured[0] ?? portfolioProjects[0]
+  const secondary = featured.slice(1, 3)
+
   return (
-    <section className="py-16 md:py-32" id="work">
-      <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-12 md:mb-16">
-          <div className="flex flex-col gap-4">
-            <span className="text-muted-foreground font-mono text-xs sm:text-sm tracking-widest uppercase">/ SELECTED PROJECTS</span>
-            <div className="h-1 w-12 bg-primary"></div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter">Hand-crafted digital experiences</h2>
+    <section id="work" className="border-t border-border py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mb-14 flex flex-col items-start justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+          <div className="space-y-3">
+            <p className="text-[13px] font-medium text-muted-foreground">
+              Selected work
+            </p>
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.025em] text-foreground sm:text-4xl md:text-[2.75rem]">
+              Recent projects
+            </h2>
           </div>
 
-          <div className="hidden md:block">
-            <Button variant="ghost" asChild className="font-mono text-zinc-400 hover:text-white group">
-              <a href="/work">
-                VIEW ALL
-                <IconArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-6 items-stretch mb-10 md:mb-0">
-          {portfolioProjects.slice(0, 3).map((project, idx) => (
-            <ProjectCard 
-              key={project.id} 
-              project={project} 
-              index={idx}
+          <a
+            href="/work"
+            className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground transition-colors hover:text-signal"
+          >
+            <span>View all {portfolioProjects.length} projects</span>
+            <IconArrowRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              stroke={1.75}
             />
-          ))}
+          </a>
         </div>
 
-        <div className="flex justify-center md:hidden">
-          <Button variant="outline" asChild className="w-full h-12 rounded-full font-mono text-zinc-400 hover:text-white border-zinc-800 hover:bg-zinc-900 group">
-            <a href="/work">
-              VIEW ALL PROJECTS
-              <IconArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </a>
-          </Button>
+        <div className="space-y-7 md:space-y-8">
+          {lead && <ProjectCard project={lead} index={0} variant="featured" />}
+
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
+            {secondary.map((project, idx) => (
+              <ProjectCard key={project.id} project={project} index={idx + 1} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
-  );
-};
+  )
+}

@@ -1,97 +1,273 @@
-import { IconArrowUpRight, IconBrandGithub, IconNotebook, IconArrowRight } from "@tabler/icons-react";
-import { motion } from "framer-motion";
-import type { ProjectProps } from "@/lib/constants";
+import {
+  IconArrowRight,
+  IconArrowUpRight,
+  IconBrandGithub,
+} from "@tabler/icons-react"
+import { motion } from "framer-motion"
+import type { ProjectProps } from "@/lib/constants"
 
-export const ProjectCard = ({ 
-  project, 
+export const ProjectCard = ({
+  project,
   index,
-}: { 
-  project: ProjectProps; 
-  index: number;
+  variant = "default",
+}: {
+  project: ProjectProps
+  index: number
+  variant?: "featured" | "default"
 }) => {
-  const { id, heading, subheading, techStack, imageUrl } = project;
+  const {
+    id,
+    heading,
+    subheading,
+    category,
+    year,
+    description,
+    highlights,
+    techStack,
+    imageUrl,
+    liveDemoUrl,
+    sourceCodeUrl,
+    devLog,
+  } = project
 
-  // Asymmetric grid spans to fill a 6-column grid (4+2, 6, 2+4, 6)
-  const spans = [
-    "md:col-span-4", // 2/3 width
-    "md:col-span-2", // 1/3 width
-    "md:col-span-6", // Full width
-    "md:col-span-2", // 1/3 width
-    "md:col-span-4", // 2/3 width
-    "md:col-span-6", // Full width
-  ];
+  const hasLive = Boolean(liveDemoUrl && liveDemoUrl !== "#")
+  const hasSource = Boolean(sourceCodeUrl && sourceCodeUrl !== "#")
+  const hasDevLog = devLog.length > 0
+  const maxTags = variant === "featured" ? 6 : 3
+  const visibleTags = techStack.slice(0, maxTags)
+  const extraTags = techStack.length - visibleTags.length
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className={`${spans[index % spans.length]} group relative bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-600 transition-all duration-300 flex flex-col h-full`}
-    >
-      <div className="aspect-video overflow-hidden">
-        <img
-          src={imageUrl}
-          alt={heading}
-          loading="lazy"
-          decoding="async"
-          style={{ viewTransitionName: `project-image-${id}` }}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
-        />
-      </div>
+  if (variant === "featured") {
+    return (
+      <motion.article
+        initial={false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="surface-card group grid grid-cols-1 overflow-hidden rounded-3xl border border-border bg-card hover:border-foreground/20 md:grid-cols-12"
+      >
+        <a
+          href={`/projects/${id}`}
+          aria-label={`View ${heading} case study`}
+          className="block aspect-square overflow-hidden bg-plate md:col-span-5"
+        >
+          <img
+            src={imageUrl}
+            alt={`${heading} — ${subheading}`}
+            loading="eager"
+            decoding="async"
+            style={{ viewTransitionName: `project-image-${id}` }}
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        </a>
 
-      <div className="p-6 md:p-8 flex flex-col flex-grow">
-        <div className="flex justify-between items-start mb-4">
-          <div>
-            <h3 
+        <div className="flex flex-col p-7 md:col-span-7 md:p-10 lg:p-12">
+          <div className="mb-5 flex items-center justify-between gap-4 text-[13px] text-muted-foreground">
+            <span>
+              <span className="font-medium text-signal">Featured</span>
+              <span className="mx-2 text-border">·</span>
+              {category}
+            </span>
+            <span className="font-mono text-[12px]">{year}</span>
+          </div>
+
+          <a href={`/projects/${id}`} className="group/title w-fit">
+            <h3
               style={{ viewTransitionName: `project-heading-${id}` }}
-              className="text-xl sm:text-2xl font-bold tracking-tight mb-2 group-hover:text-primary transition-colors"
+              className="font-serif text-3xl font-normal tracking-[-0.025em] text-foreground transition-colors group-hover/title:text-signal sm:text-4xl"
             >
               {heading}
             </h3>
-            <p className="text-[10px] sm:text-sm text-zinc-500 font-mono uppercase tracking-widest">{subheading}</p>
-          </div>
-          <div className="flex gap-2">
-            {project.sourceCodeUrl && project.sourceCodeUrl !== "#" && (
-              <a
-                href={project.sourceCodeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 hover:text-white hover:border-zinc-600 transition-all"
+          </a>
+
+          <p className="mt-1.5 text-[14.5px] font-medium text-muted-foreground">
+            {subheading}
+          </p>
+
+          <p className="mt-5 max-w-[54ch] text-[15px] leading-[1.68] text-muted-foreground">
+            {description}
+          </p>
+
+          {highlights && highlights.length > 0 && (
+            <ul className="mt-5 space-y-1.5 text-[14px] text-foreground/85">
+              {highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-signal"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-6 mb-8 flex flex-wrap gap-1.5">
+            {visibleTags.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-lg bg-secondary px-2.5 py-1 text-[12px] font-medium text-secondary-foreground/85"
               >
-                <IconBrandGithub size={20} />
-              </a>
+                {tech}
+              </span>
+            ))}
+            {extraTags > 0 && (
+              <span className="rounded-lg bg-secondary px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+                +{extraTags}
+              </span>
             )}
+          </div>
+
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <a
               href={`/projects/${id}`}
-              className="p-2 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 hover:text-white hover:border-zinc-600 transition-all"
+              className="group/cta inline-flex items-center gap-2 text-[14px] font-medium text-foreground transition-colors hover:text-signal"
             >
-              <IconArrowUpRight size={20} />
+              <span>
+                {hasDevLog
+                  ? `Read case study & dev log (${devLog.length})`
+                  : "Read case study"}
+              </span>
+              <IconArrowRight
+                className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5"
+                stroke={1.75}
+              />
             </a>
+
+            <div className="flex items-center gap-2">
+              {hasSource && (
+                <a
+                  href={sourceCodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${heading} source code on GitHub`}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+                >
+                  <IconBrandGithub className="h-4 w-4" stroke={1.75} />
+                </a>
+              )}
+              {hasLive && (
+                <a
+                  href={liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${heading} live site`}
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-background px-3.5 text-[13px] font-medium text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/70"
+                >
+                  <span>Live</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" stroke={1.75} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </motion.article>
+    )
+  }
+
+  return (
+    <motion.article
+      initial={false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2), ease: "easeOut" }}
+      className="surface-card group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card hover:border-foreground/20"
+    >
+      <a
+        href={`/projects/${id}`}
+        aria-label={`View ${heading} case study`}
+        className="block aspect-square overflow-hidden border-b border-border/60 bg-plate"
+      >
+        <img
+          src={imageUrl}
+          alt={`${heading} — ${subheading}`}
+          loading="lazy"
+          decoding="async"
+          style={{ viewTransitionName: `project-image-${id}` }}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </a>
+
+      <div className="flex flex-1 flex-col p-6 md:p-7">
+        <div className="mb-3 flex items-center justify-between gap-2 text-[12.5px] text-muted-foreground">
+          <span>{category}</span>
+          <span className="font-mono text-[11.5px]">{year}</span>
+        </div>
+
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <a href={`/projects/${id}`} className="group/title">
+              <h3
+                style={{ viewTransitionName: `project-heading-${id}` }}
+                className="font-serif text-[1.6rem] font-normal leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover/title:text-signal"
+              >
+                {heading}
+              </h3>
+            </a>
+            <p className="mt-1 text-[13.5px] text-muted-foreground">
+              {subheading}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            {hasSource && (
+              <a
+                href={sourceCodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${heading} source code on GitHub`}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+              >
+                <IconBrandGithub className="h-4 w-4" stroke={1.75} />
+              </a>
+            )}
+            {hasLive && (
+              <a
+                href={liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${heading} live site`}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+              >
+                <IconArrowUpRight className="h-4 w-4" stroke={1.75} />
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-6">
-          {techStack.map((tech) => (
+        <p className="mt-3.5 line-clamp-2 text-[14px] leading-[1.65] text-muted-foreground">
+          {description}
+        </p>
+
+        <div className="mt-5 mb-6 flex flex-wrap gap-1.5">
+          {visibleTags.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 bg-zinc-900 text-zinc-400 border border-zinc-800 rounded-full text-[10px] font-mono uppercase tracking-wider"
+              className="rounded-lg bg-secondary px-2.5 py-0.5 text-[12px] font-medium text-secondary-foreground/85"
             >
               {tech}
             </span>
           ))}
+          {extraTags > 0 && (
+            <span className="rounded-lg bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+              +{extraTags}
+            </span>
+          )}
         </div>
 
-        <div className="mt-auto pt-4 border-t border-zinc-900">
+        <div className="mt-auto border-t border-border pt-4">
           <a
             href={`/projects/${id}`}
-            className="flex items-center gap-1.5 text-xs font-mono text-zinc-600 hover:text-zinc-300 transition-colors mt-4 group w-fit"
+            className="group/cta inline-flex items-center gap-1.5 text-[13.5px] font-medium text-foreground transition-colors hover:text-signal"
           >
-            <IconNotebook size={13} />
-            <span>Dev Log</span>
-            <IconArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+            <span>
+              {hasDevLog ? `Case study & dev log` : "Read case study"}
+            </span>
+            <IconArrowRight
+              className="h-3.5 w-3.5 transition-transform group-hover/cta:translate-x-0.5"
+              stroke={1.75}
+            />
           </a>
         </div>
       </div>
-    </motion.div>
-  );
-};
+    </motion.article>
+  )
+}

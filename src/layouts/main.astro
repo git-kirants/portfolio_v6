@@ -1,58 +1,92 @@
 ---
-/**
- * @file Base Layout
- * @description The root layout wrapper providing common shell structure (HTML, Head, Body).
- * Implements Astro's View Transitions API and persists core UI state.
- */
-
 import "@/styles/global.css"
 import { ClientRouter } from "astro:transitions"
 import { NavbarWrapper } from "@/components/navbar-wrapper"
 import Footer from "@/components/footer.astro"
+import { siteConfig } from "@/lib/constants"
+
+interface Props {
+  title?: string
+  description?: string
+  image?: string
+  type?: "website" | "article"
+}
+
+const {
+  title = `${siteConfig.name} — Full-Stack & DevSecOps Engineer`,
+  description = siteConfig.description,
+  image = "/imgs/projects/hashsecured.png",
+  type = "website",
+} = Astro.props
+
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString()
+const ogImageUrl = new URL(image, siteConfig.url).toString()
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="author" content={siteConfig.name} />
+    <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Icons & Manifest -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>Kiran T S | Portfolio</title>
-    
-    <!-- 
-      Astro 5+ ClientRouter enables SPA-like client-side navigation.
-      We optimize duration for a snappier user experience.
-    -->
-    <ClientRouter fallback="swap" />
-    <style is:global>
-      :root {
-        view-transition-name: none;
-      }
-      
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 0.2s;
-        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-      }
 
-      /* Prevent white flash by forcing background color on html and body */
-      html {
-        background-color: #0a0a0a;
-      }
-      
-      body {
-        background-color: #0a0a0a;
-        margin: 0;
-      }
-    </style>
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <title>{title}</title>
+
+    <!-- Zero-flash theme initialization (persisted across ClientRouter swaps) -->
+    <script is:inline>
+      (() => {
+        const applyTheme = () => {
+          const stored = localStorage.getItem("theme")
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+          const isDark = stored ? stored === "dark" : prefersDark
+          document.documentElement.classList.toggle("dark", isDark)
+        }
+        applyTheme()
+        document.addEventListener("astro:after-swap", applyTheme)
+      })()
+    </script>
+
+    <ClientRouter fallback="swap" />
   </head>
-  <body class="bg-background">
-    <div class="flex min-h-svh flex-col relative bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground" transition:animate="fade">
+  <body class="bg-background text-foreground">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+    >
+      Skip to content
+    </a>
+    <div class="relative flex min-h-svh flex-col bg-background text-foreground">
       <NavbarWrapper client:load transition:persist />
-      <slot />
+      <div id="main-content" class="flex-1">
+        <slot />
+      </div>
       <Footer />
     </div>
   </body>

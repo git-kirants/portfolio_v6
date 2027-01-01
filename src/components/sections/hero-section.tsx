@@ -1,94 +1,126 @@
-import { IconArrowRight, IconMessage, IconChevronDown } from "@tabler/icons-react";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react"
+import { motion } from "framer-motion"
+import { educationItem, siteConfig } from "@/lib/constants"
 
 export const HeroSection = () => {
   return (
-    <section 
-      className="min-h-svh flex flex-col justify-center relative pt-20 md:pt-0 overflow-hidden" 
-      id="home"
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 z-10 w-full">
-        <div className="max-w-5xl space-y-8 md:space-y-12">
-          <div className="space-y-6 md:space-y-8">
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[0.85] text-foreground"
-            >
-              BUILDING <br />
-              <span className="text-zinc-500 inline-block">THINGS</span> FOR <br />
-              THE <span className="text-zinc-200">WEB</span>
-              <span className="text-primary">.</span>
-            </motion.h1>
+    <section id="home" className="relative pt-32 pb-20 md:pt-44 md:pb-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="max-w-4xl">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-7 text-[13.5px] font-medium text-muted-foreground"
+          >
+            {siteConfig.role} at {siteConfig.company}
+            <span className="mx-2 text-border">·</span>
+            {siteConfig.location}
+          </motion.p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed font-medium"
-            >
-              Junior Software Engineer at Clockhash Technologies. 
-              I specialize in building <span className="text-zinc-200">robust DevSecOps platforms</span>, 
-              <span className="text-zinc-200"> scalable full-stack applications</span>, and 
-              immersive digital experiences.
-            </motion.p>
-          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif text-[2.9rem] font-normal leading-[1.03] tracking-[-0.03em] text-foreground sm:text-[4.15rem] md:text-[4.85rem] lg:text-[5.5rem]"
+          >
+            Engineering systems that ship fast and stay{" "}
+            <em className="italic text-foreground/85">secure</em>
+            <span className="text-signal">.</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 max-w-[54ch] text-[1.05rem] leading-[1.65] text-muted-foreground sm:text-[1.15rem] md:mt-8"
+          >
+            I build DevSecOps platforms, containerized microservices on
+            Kubernetes, and fast full-stack web applications with TypeScript,
+            React, and Python.
+          </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4"
+            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 flex flex-wrap items-center gap-3 md:mt-11"
           >
-            <Button 
-              size="lg" 
-              asChild 
-              className="h-12 md:h-14 px-8 text-base rounded-full bg-white text-black hover:bg-zinc-200 transition-all duration-300 group shadow-lg shadow-white/5"
+            <a
+              href="/#work"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[14px] font-medium text-primary-foreground transition-opacity hover:opacity-88"
             >
-              <a href="/#work">
-                View My Work
-                <IconArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              asChild 
-              className="h-12 md:h-14 px-8 text-base rounded-full border-zinc-800 bg-transparent hover:bg-zinc-900/50 hover:border-zinc-700 transition-all duration-300"
+              <span>Explore work</span>
+              <IconArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                stroke={1.75}
+              />
+            </a>
+            <a
+              href={siteConfig.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-border bg-card px-5 text-[14px] font-medium text-foreground shadow-[0_1px_2px_rgba(20,20,19,0.03)] transition-colors hover:border-foreground/25 hover:bg-secondary/70"
             >
-              <a href="/#contact">
-                <IconMessage className="mr-2 h-4 w-4" />
-                Get in Touch
-              </a>
-            </Button>
+              <span>View resume</span>
+              <IconArrowUpRight className="h-4 w-4 text-muted-foreground" stroke={1.75} />
+            </a>
+            <a
+              href="/#contact"
+              className="inline-flex h-11 items-center px-3 text-[14px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Get in touch
+            </a>
           </motion.div>
         </div>
-      </div>
 
-      {/* Background Accent */}
-      <div className="absolute top-1/2 -right-20 -translate-y-1/2 hidden xl:block opacity-[0.03] pointer-events-none select-none">
-        <div className="text-[40rem] font-bold tracking-tighter text-white leading-none">
-          K
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-2"
-      >
-        <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-mono">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        {/* Calm hairline summary band */}
+        <motion.dl
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-20 grid grid-cols-1 gap-8 border-t border-border pt-8 sm:grid-cols-3 md:mt-28 md:gap-12"
         >
-          <IconChevronDown className="w-4 h-4 text-zinc-500" />
-        </motion.div>
-      </motion.div>
+          <div className="space-y-1">
+            <dt className="text-[12.5px] font-medium text-muted-foreground">
+              Currently
+            </dt>
+            <dd className="text-[15px] font-medium text-foreground">
+              {siteConfig.company}
+            </dd>
+            <dd className="text-[13.5px] text-muted-foreground">
+              {siteConfig.role} · {siteConfig.workLocation}
+            </dd>
+          </div>
+
+          <div className="space-y-1">
+            <dt className="text-[12.5px] font-medium text-muted-foreground">
+              Focus areas
+            </dt>
+            <dd className="text-[15px] font-medium text-foreground">
+              DevSecOps &amp; Full-Stack
+            </dd>
+            <dd className="text-[13.5px] text-muted-foreground">
+              Next.js, Python, Kubernetes, GitOps
+            </dd>
+          </div>
+
+          <div className="space-y-1">
+            <dt className="text-[12.5px] font-medium text-muted-foreground">
+              Education
+            </dt>
+            <dd className="text-[15px] font-medium text-foreground">
+              B.Tech, 2025 ·{" "}
+              <span className="font-mono text-[13px] font-normal">
+                {educationItem.score}
+              </span>
+            </dd>
+            <dd className="text-[13.5px] text-muted-foreground">
+              Sahrdaya CET · KTU
+            </dd>
+          </div>
+        </motion.dl>
+      </div>
     </section>
-  );
-};
+  )
+}
