@@ -439,11 +439,6 @@ button {
   100% { transform: translateY(0) scale(1); }
 }
 
-@keyframes arrowBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
 .line-mask {
   display: block;
   overflow: hidden;
@@ -1198,20 +1193,51 @@ button {
 }
 
 /* ==========================================================================
-   Career Tier List (L1 / L3 / L5 styled timeline)
+   Experience & Education Timeline (Full-time featured, newest first)
    ========================================================================== */
-.tier-list {
+.timeline-stack {
   margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.timeline-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tier-list {
   border-top: 1px solid var(--line);
 }
 
 .tier-row {
   display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 24px;
-  padding: 22px 0;
+  grid-template-columns: 164px 1fr;
+  gap: 20px;
+  padding: 20px 0;
   border-bottom: 1px solid var(--line);
   align-items: start;
+}
+
+.tier-row--featured {
+  display: block;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.tier-row--featured .tier-body h3 {
+  font-size: 20px;
 }
 
 .tier-body {
@@ -1220,20 +1246,16 @@ button {
 
 .tier-code {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--muted);
   padding-top: 4px;
 }
 
-.tier-code.is-current {
-  color: var(--red);
-}
-
 .tier-body h3 {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 500;
   color: var(--ink);
   letter-spacing: -0.015em;
@@ -1255,18 +1277,14 @@ button {
   color: var(--body);
 }
 
-.px-arrow-art {
-  width: 64px;
-  height: 64px;
-  margin-top: 14px;
-  animation: arrowBob 2.6s steps(6) infinite;
-}
-
-@media (max-width: 540px) {
+@media (max-width: 600px) {
   .tier-row {
     grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 18px 0;
+    gap: 6px;
+    padding: 16px 0;
+  }
+  .tier-row--featured {
+    padding: 18px 18px;
   }
 }
 

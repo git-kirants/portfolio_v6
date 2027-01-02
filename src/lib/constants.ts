@@ -42,7 +42,7 @@ export interface ProjectProps {
 }
 
 export interface ExperienceItem {
-  level: string
+  type: "Full-time" | "Internship"
   company: string
   location: string
   role: string
@@ -160,16 +160,17 @@ export const stackLayers: ProcessStep[] = [
 
 export const experienceItems: ExperienceItem[] = [
   {
-    level: "2024",
-    company: "Cygnus IT Solutions",
-    location: "Thrissur",
-    role: "Mobile App Development Intern",
-    period: "Jun 2024 – Dec 2024",
+    type: "Full-time",
+    company: "Clockhash Technologies",
+    location: "Kochi",
+    role: "Junior Software Engineer",
+    period: "Feb 2025 – Present",
+    current: true,
     summary:
-      "Shipped cross-platform Flutter apps backed by Firebase auth, real-time databases, and cloud storage, prototyping flows in Figma.",
+      "Building DevSecOps platform features with Next.js, TypeScript, FastAPI, and PostgreSQL. Managing Kubernetes microservices with ArgoCD GitOps, Semgrep, Trivy, OWASP ZAP, Nuclei, and NGINX ingress.",
   },
   {
-    level: "2024–25",
+    type: "Internship",
     company: "Ziuke Infotech",
     location: "Thrissur",
     role: "Web Development Intern",
@@ -178,14 +179,13 @@ export const experienceItems: ExperienceItem[] = [
       "Built client web applications in Django and Python — relational models, REST APIs, authentication, and responsive frontends.",
   },
   {
-    level: "2025–",
-    company: "Clockhash Technologies",
-    location: "Kochi",
-    role: "Junior Software Engineer",
-    period: "Feb 2025 – Present",
-    current: true,
+    type: "Internship",
+    company: "Cygnus IT Solutions",
+    location: "Thrissur",
+    role: "Mobile App Development Intern",
+    period: "Jun 2024 – Dec 2024",
     summary:
-      "Building DevSecOps platform features with Next.js, TypeScript, FastAPI, and PostgreSQL. Managing Kubernetes microservices with ArgoCD GitOps, Semgrep, Trivy, OWASP ZAP, Nuclei, and NGINX ingress.",
+      "Shipped cross-platform Flutter apps backed by Firebase auth, real-time databases, and cloud storage, prototyping flows in Figma.",
   },
 ]
 

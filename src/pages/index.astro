@@ -362,64 +362,79 @@ import {
       </div>
     </section>
 
-    <!-- 8. CAREER TIMELINE (L1 / L3 / L5 styled list) -->
+    <!-- 8. EXPERIENCE & EDUCATION (newest first, distinct Full-time / Internship / College) -->
     <section class="editorial" id="experience">
       <div class="container">
         <div class="ed-grid">
           <div class="ed-left" data-reveal>
             <h2 class="h2">Where I&apos;ve worked so far.</h2>
             <span class="mono">Experience &amp; education</span>
-
-            <!-- Signature bobbing pixel upward arrow -->
-            <svg
-              class="px-arrow-art"
-              viewBox="0 0 8 8"
-              shape-rendering="crispEdges"
-              aria-hidden="true"
-            >
-              <rect x="3" y="0" width="2" height="1" fill="#3b5bd9" />
-              <rect x="2" y="1" width="4" height="1" fill="#3b5bd9" />
-              <rect x="1" y="2" width="2" height="1" fill="#3b5bd9" />
-              <rect x="5" y="2" width="2" height="1" fill="#3b5bd9" />
-              <rect x="3" y="2" width="2" height="1" fill="#d8ff00" />
-              <rect x="3" y="3" width="2" height="2" fill="#f5c518" />
-              <rect x="3" y="5" width="2" height="2" fill="#e0492a" />
-              <rect x="3" y="7" width="2" height="1" fill="#1c2541" />
-            </svg>
           </div>
 
           <div class="ed-right" data-reveal>
             <p class="prose">
-              Each step has widened how much of the stack I own — moving from
-              mobile prototypes to relational web backends to containerized
-              production systems running on Kubernetes.
+              One full-time engineering role, two internships before graduating,
+              and a Computer Science degree — listed newest first.
             </p>
 
-            <div class="tier-list">
-              {experienceItems.map((item) => (
-                <div class="tier-row">
-                  <span class={`tier-code ${item.current ? "is-current" : ""}`}>
-                    {item.level}
-                  </span>
-                  <div class="tier-body">
-                    <h3>{item.role}</h3>
-                    <div class="tier-meta">
-                      {item.company} · {item.location} · {item.period}
+            <div class="timeline-stack">
+              {experienceItems
+                .filter((item) => item.type === "Full-time")
+                .map((item) => (
+                  <div class="timeline-group">
+                    <div class="timeline-group-head">
+                      <span class="pxtag pxtag-red">Full-time</span>
+                      <span class="mono">{item.period}</span>
                     </div>
-                    <p>{item.summary}</p>
+                    <div class="tier-row tier-row--featured">
+                      <div class="tier-body">
+                        <h3>{item.role}</h3>
+                        <div class="tier-meta">
+                          {item.company} · {item.location}
+                        </div>
+                        <p>{item.summary}</p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
 
-              <div class="tier-row">
-                <span class="tier-code">EDU</span>
-                <div class="tier-body">
-                  <h3>{educationItem.degree}</h3>
-                  <div class="tier-meta">
-                    {educationItem.institution} · {educationItem.period} ·{" "}
-                    {educationItem.score}
+              <div class="timeline-group">
+                <div class="timeline-group-head">
+                  <span class="mono">Internships</span>
+                </div>
+                <div class="tier-list">
+                  {experienceItems
+                    .filter((item) => item.type === "Internship")
+                    .map((item) => (
+                      <div class="tier-row">
+                        <span class="tier-code">{item.period}</span>
+                        <div class="tier-body">
+                          <h3>{item.role}</h3>
+                          <div class="tier-meta">
+                            {item.company} · {item.location}
+                          </div>
+                          <p>{item.summary}</p>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              <div class="timeline-group">
+                <div class="timeline-group-head">
+                  <span class="mono">Education</span>
+                </div>
+                <div class="tier-list">
+                  <div class="tier-row">
+                    <span class="tier-code">{educationItem.period}</span>
+                    <div class="tier-body">
+                      <h3>{educationItem.degree}</h3>
+                      <div class="tier-meta">
+                        {educationItem.institution} · {educationItem.score}
+                      </div>
+                      <p>{educationItem.university}</p>
+                    </div>
                   </div>
-                  <p>{educationItem.university}</p>
                 </div>
               </div>
             </div>
