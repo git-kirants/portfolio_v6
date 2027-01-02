@@ -14,6 +14,15 @@ export interface DevLogEntry {
 
 export type ProjectCategory = "Full-Stack" | "Web" | "AR & 3D" | "Desktop"
 
+export type TagTone =
+  | "ink"
+  | "navy"
+  | "blue"
+  | "red"
+  | "violet"
+  | "yellow"
+  | "neon"
+
 export interface ProjectProps {
   id: string
   heading: string
@@ -22,6 +31,7 @@ export interface ProjectProps {
   year: string
   featured?: boolean
   description: string
+  shortDescription: string
   highlights?: string[]
   imageUrl: string
   techStack: string[]
@@ -32,35 +42,28 @@ export interface ProjectProps {
 }
 
 export interface ExperienceItem {
+  level: string
   company: string
   location: string
   role: string
   period: string
   current?: boolean
-  summary: string[]
+  summary: string
 }
 
-export interface EducationItem {
-  institution: string
-  university: string
-  degree: string
-  period: string
-  score: string
+export interface ProcessStep {
+  num: string
+  title: string
+  description: string
 }
 
-export interface SkillItem {
+export interface SkillGroup {
   name: string
-  icon: string
-}
-
-export interface SkillCategory {
-  name: string
-  items: SkillItem[]
+  items: { name: string; tone: TagTone }[]
 }
 
 export const siteConfig = {
   name: "Kiran T S",
-  monogram: "KTS",
   role: "Junior Software Engineer",
   company: "Clockhash Technologies",
   location: "Thrissur, Kerala",
@@ -74,96 +77,175 @@ export const siteConfig = {
     "Full-stack and DevSecOps software engineer building secure microservices, automated CI/CD pipelines, and fast web applications.",
 } as const
 
-export const experienceItems: ExperienceItem[] = [
+export const techToneMap: Record<string, TagTone> = {
+  "Next.js": "ink",
+  TypeScript: "blue",
+  JavaScript: "yellow",
+  Python: "red",
+  ElysiaJS: "violet",
+  PostgreSQL: "navy",
+  Kubernetes: "blue",
+  RabbitMQ: "red",
+  Redis: "red",
+  Django: "navy",
+  FastAPI: "neon",
+  MySQL: "blue",
+  Unity: "ink",
+  "C#": "violet",
+  ARCore: "neon",
+  Blender: "yellow",
+  HTML: "red",
+  CSS: "blue",
+  Vercel: "ink",
+  Tkinter: "navy",
+  cx_Freeze: "violet",
+  "Unsplash API": "ink",
+  "Tailwind CSS": "blue",
+  "Framer Motion": "violet",
+}
+
+export const processSteps: ProcessStep[] = [
   {
-    company: "Clockhash Technologies",
-    location: "Kochi",
-    role: "Junior Software Engineer",
-    period: "Feb 2025 — Present",
-    current: true,
-    summary: [
-      "Develop and maintain DevSecOps platform features using Next.js, TypeScript, FastAPI, and PostgreSQL.",
-      "Deploy and manage containerized microservices on Kubernetes with ArgoCD for GitOps and GitHub Actions for CI/CD.",
-      "Integrate security scanning tools (Semgrep, Trivy, OWASP ZAP, Nuclei) for SAST, DAST, and infrastructure analysis.",
-      "Optimize application performance, resolve NGINX ingress issues, and improve frontend responsiveness.",
-    ],
+    num: "01",
+    title: "Scope",
+    description:
+      "Pin down the real constraint first: what actually breaks, what users wait on, and what can stay boring and simple.",
   },
   {
-    company: "Ziuke Infotech Private Limited",
-    location: "Thrissur",
-    role: "Web Development Intern",
-    period: "Dec 2024 — Feb 2025",
-    summary: [
-      "Built web applications using Django and Python with responsive frontend designs and scalable backend architecture.",
-      "Implemented relational database models, REST APIs, and authentication systems for client projects.",
-    ],
+    num: "02",
+    title: "Architect",
+    description:
+      "Split services only where contention hurts — parameterized jobs, isolated namespaces, and relational schemas that stay flat.",
   },
   {
-    company: "Cygnus IT Solutions",
-    location: "Thrissur",
-    role: "Mobile Application Development Intern",
-    period: "Jun 2024 — Dec 2024",
-    summary: [
-      "Developed cross-platform mobile applications in Flutter with Firebase auth, real-time databases, and cloud storage.",
-      "Created wireframes and interactive prototypes in Figma to gather stakeholder feedback and iterate on designs.",
-    ],
+    num: "03",
+    title: "Ship",
+    description:
+      "Small vertical slices pushed through GitHub Actions and GitOps so real traffic tests assumptions early.",
+  },
+  {
+    num: "04",
+    title: "Harden",
+    description:
+      "Lock down secret boundaries, eliminate N+1 queries, replace polling noise with SSE, and automate the repetitive checks.",
   },
 ]
 
-export const educationItem: EducationItem = {
+export const stackLayers: ProcessStep[] = [
+  {
+    num: "01",
+    title: "Interface",
+    description:
+      "Next.js, React, Astro, and TypeScript tuned for fast initial paint, live SSE streams, and zero unnecessary client JS.",
+  },
+  {
+    num: "02",
+    title: "API Orchestration",
+    description:
+      "ElysiaJS (Bun), FastAPI, and Django REST handling auth, webhooks, job dispatch, and strict role boundaries.",
+  },
+  {
+    num: "03",
+    title: "Workers & State",
+    description:
+      "Asynchronous Python workers consuming RabbitMQ queues, Redis pub/sub caching, and PostgreSQL via Drizzle ORM.",
+  },
+  {
+    num: "04",
+    title: "Cluster & Delivery",
+    description:
+      "Dockerized workloads on Kubernetes with per-user namespaces, ArgoCD GitOps sync, NGINX ingress, and GitHub Actions.",
+  },
+]
+
+export const experienceItems: ExperienceItem[] = [
+  {
+    level: "2024",
+    company: "Cygnus IT Solutions",
+    location: "Thrissur",
+    role: "Mobile App Development Intern",
+    period: "Jun 2024 – Dec 2024",
+    summary:
+      "Shipped cross-platform Flutter apps backed by Firebase auth, real-time databases, and cloud storage, prototyping flows in Figma.",
+  },
+  {
+    level: "2024–25",
+    company: "Ziuke Infotech",
+    location: "Thrissur",
+    role: "Web Development Intern",
+    period: "Dec 2024 – Feb 2025",
+    summary:
+      "Built client web applications in Django and Python — relational models, REST APIs, authentication, and responsive frontends.",
+  },
+  {
+    level: "2025–",
+    company: "Clockhash Technologies",
+    location: "Kochi",
+    role: "Junior Software Engineer",
+    period: "Feb 2025 – Present",
+    current: true,
+    summary:
+      "Building DevSecOps platform features with Next.js, TypeScript, FastAPI, and PostgreSQL. Managing Kubernetes microservices with ArgoCD GitOps, Semgrep, Trivy, OWASP ZAP, Nuclei, and NGINX ingress.",
+  },
+]
+
+export const educationItem = {
   institution: "Sahrdaya College of Engineering and Technology",
   university: "APJ Abdul Kalam Technological University",
-  degree: "Bachelor of Technology (B.Tech)",
-  period: "Oct 2021 — Jun 2025",
+  degree: "B.Tech, Computer Science",
+  period: "Oct 2021 – Jun 2025",
   score: "CGPA 7.86",
 }
 
-export const skillCategories: SkillCategory[] = [
+export const skillGroups: SkillGroup[] = [
   {
     name: "Languages",
     items: [
-      { name: "Python", icon: "IconBrandPython" },
-      { name: "TypeScript", icon: "IconBrandTypescript" },
-      { name: "JavaScript", icon: "IconBrandJavascript" },
-      { name: "Java", icon: "IconCoffee" },
-      { name: "C/C++", icon: "IconCode" },
-      { name: "Dart", icon: "IconBrandFlutter" },
+      { name: "Python", tone: "red" },
+      { name: "TypeScript", tone: "blue" },
+      { name: "JavaScript", tone: "yellow" },
+      { name: "Java", tone: "navy" },
+      { name: "C / C++", tone: "ink" },
+      { name: "Dart", tone: "blue" },
     ],
   },
   {
     name: "Frontend",
     items: [
-      { name: "React", icon: "IconBrandReact" },
-      { name: "Next.js", icon: "IconBrandNextjs" },
-      { name: "Tailwind CSS", icon: "IconBrandTailwind" },
-      { name: "HTML/CSS", icon: "IconBrandHtml5" },
+      { name: "React", tone: "blue" },
+      { name: "Next.js", tone: "ink" },
+      { name: "Astro", tone: "red" },
+      { name: "Tailwind CSS", tone: "blue" },
+      { name: "HTML / CSS", tone: "yellow" },
     ],
   },
   {
     name: "Backend & Data",
     items: [
-      { name: "Django", icon: "IconBrandDjango" },
-      { name: "FastAPI", icon: "IconBolt" },
-      { name: "Node.js", icon: "IconBrandNodejs" },
-      { name: "ElysiaJS", icon: "IconServer" },
-      { name: "PostgreSQL", icon: "IconDatabase" },
-      { name: "Drizzle ORM", icon: "IconStack2" },
-      { name: "Supabase", icon: "IconBrandSupabase" },
-      { name: "Firebase", icon: "IconBrandFirebase" },
+      { name: "FastAPI", tone: "neon" },
+      { name: "Django", tone: "navy" },
+      { name: "Node.js", tone: "ink" },
+      { name: "ElysiaJS", tone: "violet" },
+      { name: "PostgreSQL", tone: "blue" },
+      { name: "Drizzle ORM", tone: "neon" },
+      { name: "Redis", tone: "red" },
+      { name: "RabbitMQ", tone: "yellow" },
+      { name: "Supabase", tone: "navy" },
+      { name: "Firebase", tone: "yellow" },
     ],
   },
   {
-    name: "DevOps & Tools",
+    name: "DevOps & Craft Tools",
     items: [
-      { name: "Docker", icon: "IconBrandDocker" },
-      { name: "Kubernetes", icon: "IconHexagons" },
-      { name: "ArgoCD", icon: "IconGitBranch" },
-      { name: "GitHub Actions", icon: "IconBrandGithub" },
-      { name: "NGINX", icon: "IconServer2" },
-      { name: "Git", icon: "IconBrandGit" },
-      { name: "Figma", icon: "IconBrandFigma" },
-      { name: "Unity", icon: "IconBrandUnity" },
-      { name: "Blender", icon: "IconBox" },
+      { name: "Kubernetes", tone: "blue" },
+      { name: "Docker", tone: "blue" },
+      { name: "ArgoCD", tone: "red" },
+      { name: "GitHub Actions", tone: "ink" },
+      { name: "NGINX", tone: "navy" },
+      { name: "Git", tone: "red" },
+      { name: "Figma", tone: "violet" },
+      { name: "Unity", tone: "ink" },
+      { name: "Blender", tone: "yellow" },
     ],
   },
 ]
@@ -176,6 +258,8 @@ export const portfolioProjects: ProjectProps[] = [
     category: "Full-Stack",
     year: "2025",
     featured: true,
+    shortDescription:
+      "3-layer microservices platform running 10+ security scanners with K8s isolation and automated PR fixes.",
     description:
       "A 3-layer microservices platform for automated security scanning. Integrates 10+ open-source tools (Semgrep, Trivy, OWASP ZAP, Nuclei) for SAST, DAST, and infrastructure vulnerability analysis, with OpenAI-powered remediation and automated PR creation.",
     highlights: [
@@ -211,43 +295,43 @@ export const portfolioProjects: ProjectProps[] = [
         iteration: "Iteration 01",
         date: "Apr 2025",
         challenge:
-          "The initial plan was four separate Job manifests — one per scan type. Every resource limit change meant touching all four, and the backend needed branching logic just to pick the right file. It was duplication from day one.",
-        fix: "Collapsed everything into a single parameterized Job template. The Python backend resolves which tool config block to inject at dispatch time. The Job itself doesn't know what it's running — it just executes whatever gets passed in.",
+          "The initial plan was four separate Job manifests — one per scan type. Every resource limit change meant touching all four, and the backend needed branching logic just to pick the right file.",
+        fix: "Collapsed everything into a single parameterized Job template. The Python backend resolves which tool config block to inject at dispatch time. The Job just executes whatever gets passed in.",
       },
       {
         iteration: "Iteration 02",
         date: "May 2025",
         challenge:
-          "GitHub App installation tokens were being passed as plain env vars directly in the Job spec. I noticed when debugging a failed job and saw the token sitting in kubectl describe pod output, in cleartext.",
-        fix: "Moved credentials into K8s Secrets scoped per user namespace. The backend creates or rotates the Secret before dispatching, the Job references it via envFrom secretRef, and a cleanup step deletes it after completion. The token never appears in the manifest.",
+          "GitHub App installation tokens were passed as plain env vars directly in the Job spec — visible in cleartext inside kubectl describe pod output.",
+        fix: "Moved credentials into per-user K8s Secrets created and rotated before dispatch, mounted via envFrom secretRef, and deleted on completion. The token never sits in the manifest.",
       },
       {
         iteration: "Iteration 03",
         date: "Jul 2025",
         challenge:
-          "Everything ran through one Python server — dispatch, polling, auth, webhooks, OpenAI calls. A load test with 10 concurrent scans produced a wall of 503s. Long-running DAST polling was blocking the event loop and starving the job dispatcher.",
-        fix: "Split into two layers: ElysiaJS handles the API surface and job publishing, Python workers consume from RabbitMQ independently. Redis caches scan results so identical image digests don't trigger redundant re-runs.",
+          "One Python server handled dispatch, polling, auth, webhooks, and OpenAI calls. Ten concurrent scans triggered a wall of 503s as DAST polling blocked the event loop.",
+        fix: "Split the API surface into ElysiaJS on Bun while Python workers consume RabbitMQ independently. Redis caches scan digests so identical images never re-run unnecessarily.",
       },
       {
         iteration: "Iteration 04",
         date: "Sep 2025",
         challenge:
-          "Scans take 30 seconds to 8 minutes depending on type. The UI showed a blank spinner and polled every 5 seconds. Users had no sense of progress, and the polling was adding noise to API logs for no useful signal.",
-        fix: "Server-Sent Events over a Redis pub/sub channel. The frontend opens an EventSource when a scan starts; workers publish tool-level checkpoints (clone, lint, scan, remediate) as events. The connection closes automatically on completion or error. No WebSocket needed.",
+          "Scans take 30 seconds to 8 minutes. Five-second polling hammered API logs while showing users nothing better than a blank spinner.",
+        fix: "Switched to Server-Sent Events over Redis pub/sub. Workers publish checkpoints (clone, lint, scan, remediate) straight to EventSource, closing automatically when done.",
       },
       {
         iteration: "Iteration 05",
         date: "Nov 2025",
         challenge:
-          "The remediation pipeline fed raw scan output directly to GPT-4. Semgrep's verbose JSON blew past the context window, generated patches lacked surrounding code context, and PR creation failed silently when a branch already existed.",
-        fix: "Triage findings before the LLM: deduplicate by rule ID, filter to high and critical severity, cap at 10 per call. Pull ±20 lines of actual file content around each finding for context. PR creation now handles existing branches by appending a timestamp suffix rather than failing.",
+          "Raw Semgrep JSON blew past the LLM context window, patches lacked surrounding lines, and PR creation failed silently if a branch existed.",
+        fix: "Triage findings first: deduplicate by rule ID, filter to high/critical, cap at 10, attach ±20 lines of source context, and timestamp colliding branch names.",
       },
       {
         iteration: "Iteration 06",
         date: "Dec 2025",
         challenge:
-          "Three environments, flat repo secrets. A staging deploy accidentally used the production OpenAI key because the workflow wasn't enforcing environment boundaries. Expensive to notice.",
-        fix: "GitHub Actions environment-scoped secrets — each environment has its own secret namespace only accessible when the workflow targets it explicitly. ArgoCD handles GitOps deployment to the on-prem cluster. Target branch determines the environment at deploy time automatically.",
+          "Flat repo secrets let a staging deploy accidentally consume the production OpenAI key.",
+        fix: "Enforced GitHub Actions environment-scoped secrets with ArgoCD GitOps sync mapping target branch directly to cluster environment boundaries.",
       },
     ],
   },
@@ -258,6 +342,8 @@ export const portfolioProjects: ProjectProps[] = [
     category: "Full-Stack",
     year: "2025",
     featured: true,
+    shortDescription:
+      "Multi-role Django marketplace connecting homeowners with verified service providers and live status tracking.",
     description:
       "Full-stack platform connecting homeowners with verified service providers for plumbing, electrical, and maintenance work. Features role-based access for tenants, providers, and admins, live service tracking, and secure authentication.",
     imageUrl: "/imgs/projects/homefix.webp",
@@ -266,49 +352,49 @@ export const portfolioProjects: ProjectProps[] = [
     sourceCodeUrl: "https://github.com/git-kirants/django-homefix",
     caseStudy: {
       problem:
-        "Finding a reliable home service provider is a trust problem — homeowners can't easily vet contractors from a search result, and there's no accountability when things go wrong. HomeFix Hub brings verification, booking, and status tracking into one place.",
+        "Finding a reliable home service provider is a trust problem — homeowners can't easily vet contractors from a search result, and there's no accountability when things go wrong.",
       approach:
-        "Modelled three distinct user types — tenants, providers, and admins — by extending Django's AbstractUser with a role field and a custom view-level decorator. Kept the schema relational around a core ServiceRequest object and used select_related() to eliminate N+1 queries early.",
+        "Modelled three distinct user types — tenants, providers, and admins — by extending Django's AbstractUser with a role field and writing a custom view-level decorator, keeping the schema flat around ServiceRequest.",
       solution:
-        "Service tracking runs on lightweight 8-second JSON polling instead of WebSockets, eliminating the complexity of Django Channels while keeping status dashboards responsive. Role boundaries, CSRF protection, password hashing, and admin approval workflows are enforced across views and templates.",
+        "Service tracking runs on lightweight 8-second JSON polling instead of WebSockets, eliminating Django Channels complexity while enforcing CSRF protection, password hashing, and admin provider approval.",
       outcome:
-        "Working within Django's conventions proved far faster than fighting them. The project sharpened practical skills in ORM query optimization, relational modeling, session security, and keeping real-time requirements pragmatically scoped.",
+        "Working within Django's conventions proved far faster than fighting them, sharpening ORM optimization (select_related collapsing 40+ N+1 queries into a single JOIN) and session security.",
     },
     devLog: [
       {
         iteration: "Iteration 01",
         date: "Dec 2024",
         challenge:
-          "Coming from Flask, Django's project/app structure and MySQL setup both blocked me on day one. I kept hitting OperationalError with no useful message and didn't understand why two settings files existed.",
-        fix: "Read the official docs properly instead of jumping between tutorials. The MySQL fix was a host mismatch — 127.0.0.1 instead of localhost for socket resolution. Small thing, two days lost.",
+          "Django's project/app structure and MySQL socket setup blocked day one with vague OperationalError messages.",
+        fix: "Read the official docs straight through and switched MySQL host resolution from localhost to 127.0.0.1.",
       },
       {
         iteration: "Iteration 02",
         date: "Dec 2024",
         challenge:
-          "Modelling tenant, provider, and admin roles without a clear pattern. I tried a separate profile model first, then got confused between AbstractUser and AbstractBaseUser, and couldn't get permissions to actually respect the roles.",
-        fix: "AbstractUser with a role CharField and a small custom decorator — @role_required('provider') — that checks request.user.role on every protected view. One decorator, dropped wherever needed.",
+          "Modelling tenant, provider, and admin roles without fighting Django permissions.",
+        fix: "Extended AbstractUser with a role CharField and wrote a reusable @role_required decorator applied per protected view.",
       },
       {
         iteration: "Iteration 03",
         date: "Dec 2024",
         challenge:
-          "Django debug toolbar showed 40+ queries on the service listing page. Every row was hitting the DB again to fetch its provider's name — classic N+1 I didn't know I was writing.",
-        fix: "select_related('provider', 'tenant') collapsed everything into a single JOIN. Spent an afternoon understanding select_related vs prefetch_related — now one of my favourite parts of the ORM.",
+          "Django Debug Toolbar caught 40+ N+1 queries on the service listing page.",
+        fix: "Added select_related('provider', 'tenant') to collapse the entire page load into a single JOIN.",
       },
       {
         iteration: "Iteration 04",
         date: "Dec 2024",
         challenge:
-          "Auth kept breaking in edge cases: redirect loops, CSRF errors on fetch calls, providers registering without verification, and sessions persisting after logout.",
-        fix: "Fixed LOGIN_URL, sent CSRF token in fetch headers via a cookie helper, added an is_verified field with a pending state, and tightened session config with SESSION_EXPIRE_AT_BROWSER_CLOSE.",
+          "Redirect loops, CSRF fetch errors, unverified providers logging in, and lingering sessions.",
+        fix: "Fixed LOGIN_URL, wired CSRF cookies into fetch headers, gated providers behind is_verified, and set SESSION_EXPIRE_AT_BROWSER_CLOSE.",
       },
       {
         iteration: "Iteration 05",
         date: "Jan 2025",
         challenge:
-          "The spec said real-time service tracking. I started setting up Django Channels and Daphne with two days left on the project and immediately felt the scope spiral.",
-        fix: "Polling. A fetch call every 8 seconds against a lightweight JsonResponse endpoint. Providers update a status field, the badge swaps on the frontend. Users don't notice the window. Shipped on time.",
+          "Adding Django Channels and Daphne with two days left caused scope to spiral.",
+        fix: "Replaced WebSockets with an 8-second JsonResponse poll and shipped on time.",
       },
     ],
   },
@@ -319,6 +405,8 @@ export const portfolioProjects: ProjectProps[] = [
     category: "AR & 3D",
     year: "2024",
     featured: true,
+    shortDescription:
+      "Unity and ARCore simulator guiding users step-by-step through PC hardware assembly with custom Blender 3D models.",
     description:
       "Augmented reality application for simulating PC assembly and hardware troubleshooting. Guides users step-by-step with real-time error feedback, built with Unity 2022, ARCore, C#, and custom Blender 3D models.",
     imageUrl: "/imgs/projects/revivelab.webp",
@@ -327,13 +415,13 @@ export const portfolioProjects: ProjectProps[] = [
     sourceCodeUrl: "https://github.com/git-kirants/reviveLAB",
     caseStudy: {
       problem:
-        "Learning to assemble and troubleshoot a desktop PC is intimidating without access to physical hardware, and mistakes with expensive components carry real risk.",
+        "Learning to assemble and troubleshoot a desktop PC is intimidating without access to physical hardware, and mistakes with expensive parts carry real risk.",
       approach:
-        "Combined Unity 2022.3 and the AR Foundation framework targeting ARCore-supported Android devices (Android 7.0+) with custom-modeled CPUs, GPUs, RAM, and motherboards crafted in Blender.",
+        "Combined Unity 2022.3 and AR Foundation targeting ARCore Android devices with custom-modeled CPUs, GPUs, RAM, and motherboards crafted in Blender.",
       solution:
-        "Users place virtual PC components on any flat physical surface via camera tracking and follow step-by-step assembly prompts with progressive difficulty and real-time placement accuracy feedback.",
+        "Users place virtual components on any flat surface via camera tracking and follow step-by-step assembly prompts with progressive difficulty and real-time placement checks.",
       outcome:
-        "Delivered an interactive educational AR experience that lets enthusiasts visualize hardware layouts, practice component order, and debug assembly mistakes safely before touching real parts.",
+        "Delivered an interactive educational AR experience letting enthusiasts practice assembly order and debug compatibility issues safely before touching real hardware.",
     },
     devLog: [],
   },
@@ -343,6 +431,8 @@ export const portfolioProjects: ProjectProps[] = [
     subheading: "Interactive jigsaw puzzle",
     category: "Web",
     year: "2024",
+    shortDescription:
+      "Zero-dependency mobile jigsaw built for the INFINIA 2024 treasure hunt and deployed on Vercel.",
     description:
       "A browser-based jigsaw puzzle built for the INFINIA 2024 treasure hunt event. Players solve tiered puzzles to uncover clues for event locations — lightweight vanilla HTML, CSS, and JavaScript deployed on Vercel.",
     imageUrl: "/imgs/projects/puzzler.webp",
@@ -351,13 +441,13 @@ export const portfolioProjects: ProjectProps[] = [
     sourceCodeUrl: "https://github.com/git-kirants/puzzlerjigsaw",
     caseStudy: {
       problem:
-        "The INFINIA 2024 treasure hunt needed a quick, zero-install interactive web challenge that participants could open directly on mobile browsers to unlock location clues.",
+        "The INFINIA 2024 treasure hunt needed a zero-install mobile web challenge participants could open quickly on congested event networks.",
       approach:
-        "Chose zero-dependency HTML, CSS, and JavaScript hosted on Vercel to guarantee fast load times and reliable mobile performance even on congested event networks.",
+        "Built with zero-dependency HTML, CSS, and JavaScript hosted statically on Vercel for instant load times.",
       solution:
-        "Built a responsive tile-based jigsaw interface with difficulty levels, reset and submit controls, and instant clue reveals upon completing the puzzle.",
+        "Created a responsive tile-based jigsaw interface with difficulty levels, reset/submit controls, and clue reveals upon completion.",
       outcome:
-        "Ran smoothly on participants' phones throughout the live event with minimal bundle size and instant static hosting on Vercel.",
+        "Ran smoothly on attendees' phones throughout the live event with minimal bundle size and instant static hosting.",
     },
     devLog: [],
   },
@@ -367,6 +457,8 @@ export const portfolioProjects: ProjectProps[] = [
     subheading: "Desktop wallpaper fetcher",
     category: "Desktop",
     year: "2024",
+    shortDescription:
+      "Python desktop utility pulling high-res Unsplash photography and applying wallpapers in one click.",
     description:
       "A desktop utility that fetches curated high-resolution wallpapers from the Unsplash API and lets users apply them directly as their desktop background. Built with Python, Tkinter, and cx_Freeze.",
     imageUrl: "/imgs/projects/splashpaper.webp",
@@ -375,13 +467,13 @@ export const portfolioProjects: ProjectProps[] = [
     sourceCodeUrl: "https://github.com/git-kirants/SplashPaper",
     caseStudy: {
       problem:
-        "Finding clean, high-resolution desktop wallpapers manually means jumping through browser tabs, downloads, and system display settings every time you want a refresh.",
+        "Refreshing desktop wallpapers manually means juggling browser tabs, downloads, and display settings.",
       approach:
-        "Built a compact desktop app using Python's built-in Tkinter GUI toolkit connected to the Unsplash API, keeping the footprint light and packaged cleanly with cx_Freeze for easy distribution.",
+        "Used Python's built-in Tkinter GUI toolkit connected to the Unsplash API and packaged standalone binaries with cx_Freeze.",
       solution:
-        "Provides a straightforward desktop interface for browsing fresh Unsplash photography and applying selected images directly as the system wallpaper without manual file management.",
+        "Provides a compact desktop window to browse fresh Unsplash photos and set selected images directly as the system wallpaper.",
       outcome:
-        "Shipped standalone release builds via GitHub Releases, providing hands-on experience with API consumption, desktop GUI layout, and binary packaging in Python.",
+        "Shipped downloadable release builds via GitHub Releases, deepening hands-on work with API integration and Python packaging.",
     },
     devLog: [],
   },
@@ -391,6 +483,8 @@ export const portfolioProjects: ProjectProps[] = [
     subheading: "Corporate website",
     category: "Web",
     year: "2025",
+    shortDescription:
+      "Responsive corporate website built with Next.js, Tailwind CSS, and crisp motion choreography.",
     description:
       "A responsive corporate website built with Next.js, Tailwind CSS, and Framer Motion — focused on crisp layout hierarchy, smooth motion choreography, and fast page loads.",
     imageUrl: "/imgs/projects/grapesgenix.webp",
@@ -399,13 +493,13 @@ export const portfolioProjects: ProjectProps[] = [
     sourceCodeUrl: "https://github.com/git-kirants/grapesgenixwebsite",
     caseStudy: {
       problem:
-        "GrapesGenix needed a modern, responsive web presence that presented its brand cleanly across desktop and mobile screens while keeping navigation fast and straightforward.",
+        "GrapesGenix needed a modern responsive web presence presenting its brand clearly across desktop and mobile screens.",
       approach:
-        "Built on Next.js and Tailwind CSS for fast static/SSR delivery and maintainable responsive styling, paired with restrained Framer Motion transitions for subtle polish.",
+        "Selected Next.js and Tailwind CSS for fast static/SSR delivery, paired with restrained motion transitions.",
       solution:
-        "Structured clear landing sections, adaptive mobile layouts, and SEO-friendly semantic markup with lightweight animations that enhance flow without hurting load speed.",
+        "Structured clean landing sections, adaptive mobile layouts, and semantic SEO markup without hurting load speed.",
       outcome:
-        "Delivered a polished, production-deployed corporate site with clean responsiveness and snappy interactive feedback.",
+        "Delivered a polished, production-deployed corporate website with responsive layouts and snappy feedback.",
     },
     devLog: [],
   },

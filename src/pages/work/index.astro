@@ -1,40 +1,102 @@
 ---
 import Layout from "@/layouts/main.astro"
-import { AllProjects } from "@/components/projects/all-projects"
-import { portfolioProjects, siteConfig } from "@/lib/constants"
-import { IconArrowLeft } from "@tabler/icons-react"
+import PixelK from "@/components/pixel-k.astro"
+import { portfolioProjects, siteConfig, techToneMap } from "@/lib/constants"
+
+const categories = ["All", "Full-Stack", "Web", "AR & 3D", "Desktop"] as const
 ---
 
 <Layout
-  title={`Work & Archive — ${siteConfig.name}`}
+  title={`All work · ${siteConfig.name}`}
   description={`Browse all ${portfolioProjects.length} software engineering, DevSecOps, web, AR, and desktop projects built by ${siteConfig.name}.`}
 >
-  <main class="mx-auto max-w-6xl px-5 pt-28 pb-24 md:px-8 md:pt-36 md:pb-32">
-    <a
-      href="/"
-      class="group mb-10 inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground"
-    >
-      <IconArrowLeft
-        size={15}
-        stroke={1.75}
-        className="transition-transform group-hover:-translate-x-0.5"
-      />
-      <span>Back home</span>
-    </a>
+  <div class="subnav-wrap">
+    <nav class="subnav px-notch" aria-label="Archive navigation">
+      <a href="/" class="subnav-brand" aria-label="Home">
+        <PixelK size={22} />
+      </a>
+      <a href="/" class="subnav-back">← Back to portfolio</a>
+    </nav>
+  </div>
 
-    <div class="mb-12 space-y-4">
-      <p class="text-[13px] font-medium text-muted-foreground">
-        Archive · {portfolioProjects.length} projects
-      </p>
-      <h1 class="font-serif text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl md:text-[3.75rem]">
-        All work
-      </h1>
-      <p class="max-w-[56ch] text-[1.05rem] leading-[1.65] text-muted-foreground">
-        A complete index of platforms, applications, and experiments across
-        full-stack systems, DevSecOps, web interfaces, AR, and desktop tools.
-      </p>
-    </div>
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="mono">Archive · {portfolioProjects.length} projects</span>
+        <h1 class="sub-h1">All work.</h1>
+        <p class="sub-lead">
+          Full-stack platforms, DevSecOps tooling, interactive web apps, AR
+          simulations, and desktop utilities.
+        </p>
+      </div>
 
-    <AllProjects client:load />
+      <div class="sub-hero-canvas">
+        <canvas
+          data-banner-heatmap
+          style="width:100%; height:100%; display:block;"
+          aria-hidden="true"
+        ></canvas>
+      </div>
+    </section>
+
+    <section style="padding: 42px 0 112px;" data-filter-root>
+      <div class="container">
+        <div
+          class="filter-bar"
+          role="tablist"
+          aria-label="Filter projects by category"
+        >
+          {categories.map((cat) => {
+            const count =
+              cat === "All"
+                ? portfolioProjects.length
+                : portfolioProjects.filter((p) => p.category === cat).length
+            return (
+              <button
+                type="button"
+                role="tab"
+                class="filter-btn px-notch"
+                data-filter={cat}
+                aria-selected={cat === "All" ? "true" : "false"}
+              >
+                <span>{cat}</span>
+                <span>{count}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div class="archive-grid">
+          {portfolioProjects.map((project) => (
+            <article class="slide" data-category={project.category}>
+              <a href={`/projects/${project.id}`} class="slide-media">
+                <img
+                  src={project.imageUrl}
+                  alt={`${project.heading} — ${project.subheading}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="slide-curtain" aria-hidden="true">
+                  <span class="slide-curtain-inner">View case study ↗</span>
+                </div>
+              </a>
+              <h2 class="slide-title">
+                <a href={`/projects/${project.id}`} class="pxlink">
+                  {project.heading}
+                </a>
+              </h2>
+              <p class="slide-desc">{project.shortDescription}</p>
+              <div class="slide-tags">
+                {project.techStack.slice(0, 3).map((tech) => (
+                  <span class={`pxtag pxtag-${techToneMap[tech] ?? "ink"}`}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

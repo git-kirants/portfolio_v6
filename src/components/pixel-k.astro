@@ -1,0 +1,23 @@
+---
+interface Props {
+  size?: number
+}
+const { size = 38 } = Astro.props
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 7 7"
+  fill="none"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <rect x="0" y="1" width="1" height="5" fill="#0a0a0a" />
+  <rect x="1" y="3" width="1" height="1" fill="#0a0a0a" />
+  <rect x="2" y="2" width="1" height="1" fill="#0a0a0a" />
+  <rect x="3" y="1" width="1" height="1" fill="#0a0a0a" />
+  <rect x="2" y="4" width="1" height="1" fill="#0a0a0a" />
+  <rect x="3" y="5" width="1" height="1" fill="#0a0a0a" />
+  <rect x="5" y="5" width="1" height="1" fill="#e0492a" />
+</svg>
