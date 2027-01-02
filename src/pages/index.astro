@@ -1,24 +1,538 @@
 ---
 import Layout from "@/layouts/main.astro"
-import { HeroSection } from "@/components/sections/hero-section"
-import { ProjectsSection } from "@/components/projects/projects-section"
-import { Experience } from "@/components/sections/experience"
-import { Skills } from "@/components/sections/skills"
-import { About } from "@/components/sections/about"
-import { Contact } from "@/components/sections/contact"
-import { siteConfig } from "@/lib/constants"
+import PixelK from "@/components/pixel-k.astro"
+import {
+  educationItem,
+  experienceItems,
+  portfolioProjects,
+  processSteps,
+  siteConfig,
+  skillGroups,
+  stackLayers,
+  techToneMap,
+} from "@/lib/constants"
+
+const pxfxCells = Array.from({ length: 80 })
 ---
 
 <Layout
-  title={`${siteConfig.name} — Full-Stack & DevSecOps Engineer`}
+  title={`Systems, engineered · ${siteConfig.name}`}
   description={siteConfig.description}
 >
-  <main class="w-full">
-    <HeroSection client:load />
-    <ProjectsSection client:visible />
-    <Experience client:visible />
-    <Skills client:visible />
-    <About client:visible />
-    <Contact client:visible />
+  <!-- Floating top-right scroll link (slides down after hero, matching craft.wild.as) -->
+  <a
+    href={siteConfig.resumePath}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="toplink"
+    data-toplink
+  >
+    <span>View resume</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+
+  <main>
+    <!-- 1. HERO: Split 1.6fr / 1fr top bar + full-viewport thermal pixel wave -->
+    <section class="hero" id="home">
+      <header class="hhead">
+        <div class="hhead-left">
+          <h1 class="hl">
+            <span class="line-mask">
+              <span style="animation-delay: 0.08s;">Systems,</span>
+            </span>
+            <span class="line-mask">
+              <span style="animation-delay: 0.2s;">engineered.</span>
+            </span>
+          </h1>
+        </div>
+
+        <div class="hhead-right">
+          <div class="hdesc">
+            <span class="line-mask">
+              <span style="animation-delay: 0.34s;">A full-stack &amp; DevSecOps</span>
+            </span>
+            <span class="line-mask">
+              <span style="animation-delay: 0.42s;">engineer from Kerala, India</span>
+            </span>
+          </div>
+
+          <div class="hdesc-row">
+            <button
+              type="button"
+              class="pxlogo-btn"
+              data-spin-logo
+              aria-label="Kiran T S pixel mark"
+            >
+              <PixelK size={38} />
+            </button>
+            <p class="htag">
+              {siteConfig.name} — web apps, security platforms, and CI/CD
+              pipelines built with craft and speed.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div class="hero-kv-wrap">
+        <canvas id="hero-kv" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- 2. INTRO STATEMENT -->
+    <section class="intro">
+      <div class="container">
+        <p class="intro-lead" data-reveal>
+          A short look at how I build software, the systems I&apos;ve taken to
+          production, and the parts that still require care. But first,
+          here&apos;s some work:
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED WORK CAROUSEL (#work) -->
+    <section class="caro-section" id="work" data-carousel>
+      <div class="caro-shell">
+        <div class="caro-arrows">
+          <button
+            type="button"
+            class="pxbtn pxbtn-arrow"
+            data-caro-prev
+            aria-label="Previous projects"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="pxbtn pxbtn-arrow"
+            data-caro-next
+            aria-label="Next projects"
+          >
+            →
+          </button>
+        </div>
+
+        <div class="caro-viewport" data-caro-viewport>
+          <div class="caro-track">
+            {portfolioProjects.map((project) => (
+              <article class="slide">
+                <a href={`/projects/${project.id}`} class="slide-media">
+                  <img
+                    src={project.imageUrl}
+                    alt={`${project.heading} — ${project.subheading}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="slide-curtain" aria-hidden="true">
+                    <span class="slide-curtain-inner">View case study ↗</span>
+                  </div>
+                </a>
+                <h3 class="slide-title">
+                  <a href={`/projects/${project.id}`} class="pxlink">
+                    {project.heading}
+                  </a>
+                </h3>
+                <p class="slide-desc">{project.shortDescription}</p>
+                <div class="slide-tags">
+                  {project.techStack.slice(0, 3).map((tech) => (
+                    <span class={`pxtag pxtag-${techToneMap[tech] ?? "ink"}`}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top: 48px; display: flex; justify-content: center;">
+        <a href="/work" class="pxbtn">
+          <span>Browse all {portfolioProjects.length} projects</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. EDITORIAL 01: Background & Origins -->
+    <section class="editorial" id="about">
+      <div class="container">
+        <div class="ed-grid">
+          <div class="ed-left" data-reveal>
+            <h2 class="h2">Built in Kerala, where shipping is the standard.</h2>
+            <span class="mono">Where I come from</span>
+          </div>
+
+          <div class="ed-right" data-reveal>
+            <p class="prose">
+              I&apos;m {siteConfig.name}, a {siteConfig.role} based in{" "}
+              {siteConfig.location} and currently working at{" "}
+              {siteConfig.company} in Kochi. My day-to-day focus sits right
+              between product engineering and DevSecOps: building user-facing
+              interfaces, writing fast backend services, and wiring up the
+              Kubernetes clusters and security scanners underneath.
+            </p>
+            <p class="prose">
+              Before joining Clockhash, I cut my teeth shipping client Django
+              web apps at Ziuke Infotech and cross-platform Flutter apps with
+              Firebase at Cygnus IT Solutions, while finishing my B.Tech at
+              Sahrdaya College of Engineering and Technology (2025, CGPA 7.86).
+            </p>
+            <p class="prose prose-muted">
+              Whether it&apos;s a weekend puzzle app or an isolated multi-tenant
+              scan worker, the rule stays the same: keep the architecture
+              honest, sweat the details users feel, and don&apos;t ship anything
+              half-finished.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL 02: Interactive Pixel Smileys + Viewport Ripple -->
+    <section class="editorial">
+      <div class="container">
+        <div class="ed-grid">
+          <div class="ed-left" data-reveal>
+            <h2 class="h2">
+              Writing code is fast now. Running it in production isn&apos;t.
+            </h2>
+            <span class="mono">Click either face</span>
+          </div>
+
+          <div class="ed-right" data-reveal>
+            <p class="prose">
+              Frameworks, containers, and AI coding tools make getting a rough
+              first draft onto localhost effortless. Anyone can generate ten
+              working endpoints before lunch.
+            </p>
+            <p class="prose">
+              Which is why raw output stopped being the interesting part. The
+              real craft lives where things actually get tested: concurrency
+              limits, cleartext secrets, N+1 queries, and users staring at a
+              blank spinner for eight minutes.
+            </p>
+
+            <div class="smiley-pair">
+              <div class="smiley-card">
+                <button
+                  type="button"
+                  class="smiley-btn"
+                  data-smiley="good"
+                  aria-label="Trigger happy pixel ripple"
+                >
+                  <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect data-face-bg x="1" y="1" width="7" height="7" fill="transparent" />
+                    <rect x="2" y="2" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="6" y="2" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="1" y="5" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="7" y="5" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="2" y="6" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="6" y="6" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="3" y="7" width="3" height="1" fill="#0a0a0a" />
+                  </svg>
+                </button>
+                <span class="mono">Shipping fast</span>
+                <p class="smiley-caption">
+                  Clear boundaries, flat schemas, SSE feedback, and one-click
+                  deploys that just work.
+                </p>
+              </div>
+
+              <div class="smiley-card">
+                <button
+                  type="button"
+                  class="smiley-btn"
+                  data-smiley="bad"
+                  aria-label="Trigger production alert ripple"
+                >
+                  <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect data-face-bg x="1" y="1" width="7" height="7" fill="transparent" />
+                    <rect x="2" y="2" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="6" y="2" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="2" y="5" width="5" height="1" fill="#0a0a0a" />
+                    <rect x="1" y="6" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="7" y="6" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="2" y="7" width="1" height="1" fill="#0a0a0a" />
+                    <rect x="6" y="7" width="1" height="1" fill="#0a0a0a" />
+                  </svg>
+                </button>
+                <span class="mono">Breaks at 2am</span>
+                <p class="smiley-caption">
+                  Shared repo secrets, blocked event loops, un-indexed JOINs,
+                  and silent failures.
+                </p>
+              </div>
+            </div>
+
+            <p class="prose">
+              Most of my best lessons came from turning the second column into
+              the first — then documenting the tradeoff inside each project&apos;s
+              dev log.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROCESS FLOW (#process) -->
+    <section class="flow-section" id="process">
+      <div class="container">
+        <div class="flow-header" data-reveal>
+          <h2 class="h2">Scope. Architect.<br />Ship. Harden.</h2>
+          <p class="prose">
+            I keep builds deliberate: start small, draw clear boundaries around
+            data and secrets, ship early enough to hit real edge cases, and
+            tighten the hot path once the signal is real.
+          </p>
+        </div>
+
+        <div class="flow-canvas-wrap">
+          <canvas
+            data-flow-canvas="funnel"
+            data-flow-grid="process-grid"
+            aria-hidden="true"
+          ></canvas>
+        </div>
+
+        <div class="flow-grid" id="process-grid">
+          {processSteps.map((step) => (
+            <div class="flow-step" data-step tabindex="0">
+              <div class="flow-step-head">
+                <span class="pxnum">{step.num}</span>
+                <h3 class="flow-step-title">{step.title}</h3>
+              </div>
+              <p class="flow-step-desc">{step.description}</p>
+              <span class="pxline" aria-hidden="true"></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SYSTEM ARCHITECTURE INTRO + PIPELINE CANVAS (#architecture) -->
+    <section class="editorial" id="architecture" style="padding-bottom: 42px;">
+      <div class="container">
+        <div class="ed-grid">
+          <div class="ed-left" data-reveal>
+            <h2 class="h2">HashSecured, end to end.</h2>
+            <span class="mono">Flagship architecture</span>
+          </div>
+
+          <div class="ed-right" data-reveal>
+            <p class="prose">
+              The clearest example of how I think about systems is HashSecured —
+              a 3-layer microservices platform that orchestrates 10+ security
+              scanners inside isolated Kubernetes namespaces with automated PR
+              remediation. The four layers below show how traffic flows from
+              browser to cluster.
+            </p>
+            <div>
+              <a href="/projects/hashsecured" class="pxbtn">
+                <span>Read the full case study</span>
+                <span class="pxfx" aria-hidden="true">
+                  {pxfxCells.map(() => <i />)}
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow-section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="flow-canvas-wrap">
+          <canvas
+            data-flow-canvas="pipeline"
+            data-flow-grid="arch-grid"
+            aria-hidden="true"
+          ></canvas>
+        </div>
+
+        <div class="flow-grid" id="arch-grid">
+          {stackLayers.map((layer) => (
+            <div class="flow-step" data-step tabindex="0">
+              <div class="flow-step-head">
+                <span class="pxnum">{layer.num}</span>
+                <h3 class="flow-step-title">{layer.title}</h3>
+              </div>
+              <p class="flow-step-desc">{layer.description}</p>
+              <span class="pxline" aria-hidden="true"></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CAREER TIMELINE (L1 / L3 / L5 styled list) -->
+    <section class="editorial" id="experience">
+      <div class="container">
+        <div class="ed-grid">
+          <div class="ed-left" data-reveal>
+            <h2 class="h2">Where I&apos;ve worked so far.</h2>
+            <span class="mono">Experience &amp; education</span>
+
+            <!-- Signature bobbing pixel upward arrow -->
+            <svg
+              class="px-arrow-art"
+              viewBox="0 0 8 8"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <rect x="3" y="0" width="2" height="1" fill="#3b5bd9" />
+              <rect x="2" y="1" width="4" height="1" fill="#3b5bd9" />
+              <rect x="1" y="2" width="2" height="1" fill="#3b5bd9" />
+              <rect x="5" y="2" width="2" height="1" fill="#3b5bd9" />
+              <rect x="3" y="2" width="2" height="1" fill="#d8ff00" />
+              <rect x="3" y="3" width="2" height="2" fill="#f5c518" />
+              <rect x="3" y="5" width="2" height="2" fill="#e0492a" />
+              <rect x="3" y="7" width="2" height="1" fill="#1c2541" />
+            </svg>
+          </div>
+
+          <div class="ed-right" data-reveal>
+            <p class="prose">
+              Each step has widened how much of the stack I own — moving from
+              mobile prototypes to relational web backends to containerized
+              production systems running on Kubernetes.
+            </p>
+
+            <div class="tier-list">
+              {experienceItems.map((item) => (
+                <div class="tier-row">
+                  <span class={`tier-code ${item.current ? "is-current" : ""}`}>
+                    {item.level}
+                  </span>
+                  <div class="tier-body">
+                    <h3>{item.role}</h3>
+                    <div class="tier-meta">
+                      {item.company} · {item.location} · {item.period}
+                    </div>
+                    <p>{item.summary}</p>
+                  </div>
+                </div>
+              ))}
+
+              <div class="tier-row">
+                <span class="tier-code">EDU</span>
+                <div class="tier-body">
+                  <h3>{educationItem.degree}</h3>
+                  <div class="tier-meta">
+                    {educationItem.institution} · {educationItem.period} ·{" "}
+                    {educationItem.score}
+                  </div>
+                  <p>{educationItem.university}</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <a
+                href={siteConfig.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pxbtn"
+              >
+                <span>Open full resume (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SKILLS & TOOLING (color-coded pixel-notched tags) -->
+    <section class="editorial" id="skills">
+      <div class="container">
+        <div style="max-width: 580px; display: flex; flex-direction: column; gap: 16px;" data-reveal>
+          <h2 class="h2">The tools are everywhere.<br />Judgment isn&apos;t.</h2>
+          <p class="prose">
+            I pick technologies for what they make simple to operate — typed
+            interfaces on the edge, pragmatic relational models underneath, and
+            reproducible container delivery from laptop to cluster.
+          </p>
+        </div>
+
+        <div class="skills-band" data-reveal>
+          {skillGroups.map((group) => (
+            <div class="skill-group">
+              <span class="mono">{group.name}</span>
+              <div class="skill-chips">
+                {group.items.map((skill) => (
+                  <span class={`pxtag pxtag-${skill.tone}`}>{skill.name}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PIXEL MARQUEE & CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="marquee-wrap">
+        <canvas
+          id="pixel-marquee"
+          data-phrase="let's build something real · open to work · kiran t s · "
+          aria-hidden="true"
+        ></canvas>
+      </div>
+
+      <div class="container">
+        <div class="contact-inner" data-reveal>
+          <a href={`mailto:${siteConfig.email}`} class="pxbtn pxbtn-lg">
+            <span>Get in touch</span>
+            <span class="pxfx" aria-hidden="true">
+              {pxfxCells.map(() => <i />)}
+            </span>
+          </a>
+
+          <p class="contact-copy">
+            Based in {siteConfig.location} (IST), working in Kochi. Open to
+            full-time software engineering roles, freelance builds, and
+            interesting technical challenges.
+          </p>
+
+          <div class="contact-links">
+            <button
+              type="button"
+              class="pxlink"
+              data-copy-email={siteConfig.email}
+              title="Click to copy email"
+            >
+              {siteConfig.email}
+            </button>
+            <span aria-hidden="true">·</span>
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pxlink"
+            >
+              GitHub
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={siteConfig.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pxlink"
+            >
+              LinkedIn
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={siteConfig.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pxlink"
+            >
+              Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

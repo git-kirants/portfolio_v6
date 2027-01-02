@@ -1,78 +1,220 @@
 ---
-import { portfolioProjects, siteConfig } from "@/lib/constants"
 import Layout from "@/layouts/main.astro"
-import { ProjectHero } from "@/components/projects/project-hero"
-import { ProjectCaseStudy } from "@/components/projects/project-case-study"
-import { ProjectDevLog } from "@/components/projects/project-devlog"
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
+import PixelK from "@/components/pixel-k.astro"
+import { portfolioProjects, siteConfig, techToneMap } from "@/lib/constants"
 
 export const getStaticPaths = () =>
-  portfolioProjects.map((project, index) => {
-    const prevProject =
-      portfolioProjects[
-        (index - 1 + portfolioProjects.length) % portfolioProjects.length
-      ]
-    const nextProject = portfolioProjects[(index + 1) % portfolioProjects.length]
-
-    return {
-      params: { id: project.id },
-      props: { project, prevProject, nextProject },
-    }
-  })
+  portfolioProjects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prevProject:
+        portfolioProjects[
+          (index - 1 + portfolioProjects.length) % portfolioProjects.length
+        ],
+      nextProject: portfolioProjects[(index + 1) % portfolioProjects.length],
+    },
+  }))
 
 const { project, prevProject, nextProject } = Astro.props
+const hasLive = Boolean(project.liveDemoUrl && project.liveDemoUrl !== "#")
+const hasSource = Boolean(project.sourceCodeUrl && project.sourceCodeUrl !== "#")
+
+const caseSections = [
+  { num: "01", label: "Problem", body: project.caseStudy.problem },
+  { num: "02", label: "Approach", body: project.caseStudy.approach },
+  { num: "03", label: "Solution", body: project.caseStudy.solution },
+  { num: "04", label: "Outcome", body: project.caseStudy.outcome },
+]
 ---
 
 <Layout
-  title={`${project.heading} — Case Study | ${siteConfig.name}`}
+  title={`${project.heading} · Case Study · ${siteConfig.name}`}
   description={project.description}
   image={project.imageUrl}
   type="article"
 >
-  <main class="w-full">
-    <ProjectHero client:load project={project} />
-    <ProjectCaseStudy project={project} />
-    <ProjectDevLog project={project} />
+  <div class="subnav-wrap">
+    <nav class="subnav px-notch" aria-label="Case study navigation">
+      <a href="/" class="subnav-brand" aria-label="Home">
+        <PixelK size={22} />
+      </a>
+      <a href="/work" class="subnav-back">← Back to work</a>
+    </nav>
+  </div>
 
-    <!-- Previous / Next navigation -->
-    <div class="border-t border-border">
-      <nav
-        aria-label="Project navigation"
-        class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16"
-      >
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <a
-            href={`/projects/${prevProject.id}`}
-            class="surface-card group flex flex-col gap-2 rounded-2xl border border-border bg-card p-6 hover:border-foreground/20"
-          >
-            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
-              <IconArrowLeft size={14} stroke={1.75} className="transition-transform group-hover:-translate-x-0.5" />
-              Previous project
-            </span>
-            <span class="font-serif text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors group-hover:text-signal">
-              {prevProject.heading}
-            </span>
-            <span class="text-[13.5px] text-muted-foreground">
-              {prevProject.subheading}
-            </span>
-          </a>
+  <main>
+    <!-- Hero matching craft.wild.as/bcp -->
+    <section class="sub-hero">
+      <div class="container">
+        <span class="mono">{project.category} · {project.year}</span>
+        <h1 class="sub-h1">{project.heading}.</h1>
+        <p class="sub-lead">{project.subheading}</p>
+      </div>
 
-          <a
-            href={`/projects/${nextProject.id}`}
-            class="surface-card group flex flex-col items-end gap-2 rounded-2xl border border-border bg-card p-6 text-right hover:border-foreground/20"
-          >
-            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
-              Next project
-              <IconArrowRight size={14} stroke={1.75} className="transition-transform group-hover:translate-x-0.5" />
-            </span>
-            <span class="font-serif text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors group-hover:text-signal">
-              {nextProject.heading}
-            </span>
-            <span class="text-[13.5px] text-muted-foreground">
-              {nextProject.subheading}
-            </span>
-          </a>
+      <div class="sub-hero-canvas">
+        <canvas
+          data-banner-heatmap
+          style="width:100%; height:100%; display:block;"
+          aria-hidden="true"
+        ></canvas>
+      </div>
+    </section>
+
+    <!-- Overview & Plate -->
+    <section>
+      <div class="container">
+        <div class="cs-meta-grid">
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <p class="prose" style="max-width: 58ch;">{project.description}</p>
+
+            {project.highlights && project.highlights.length > 0 && (
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:15px; color:var(--body);">
+                {project.highlights.map((h) => (
+                  <li style="display:flex; gap:12px; align-items:flex-start;">
+                    <span style="color:var(--blue); font-family:var(--mono); font-size:12px; margin-top:3px;">■</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:8px;">
+              {project.techStack.map((tech) => (
+                <span class={`pxtag pxtag-${techToneMap[tech] ?? "ink"}`}>
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px; padding-top:12px;">
+              {hasLive && (
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pxbtn"
+                >
+                  <span>Visit live site</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {hasSource && (
+                <a
+                  href={project.sourceCodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="filter-btn px-notch"
+                  style="height:46px; padding:0 22px; color:var(--ink);"
+                >
+                  <span>Source code on GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="cs-plate">
+            <img
+              src={project.imageUrl}
+              alt={`${project.heading} — ${project.subheading}`}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- BCP-style 01 / 04 Switcher -->
+    <section class="editorial" style="padding-top: 28px;">
+      <div class="container">
+        <div style="margin-bottom: 28px; display:flex; flex-direction:column; gap:10px;">
+          <span class="mono">01 / 04</span>
+          <h2 class="h2">How it was built.</h2>
+        </div>
+
+        <div data-switcher>
+          <div class="switcher-tabs" role="tablist" aria-label="Case study sections">
+            {caseSections.map((sec, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class="switcher-tab"
+                id={`tab-${sec.num}`}
+                aria-controls={`panel-${sec.num}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+              >
+                <span class="pxnum">{sec.num}</span>
+                <span>{sec.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {caseSections.map((sec, idx) => (
+            <div
+              role="tabpanel"
+              class="switcher-panel"
+              id={`panel-${sec.num}`}
+              aria-labelledby={`tab-${sec.num}`}
+              hidden={idx !== 0}
+            >
+              <p>{sec.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Dev Log Accordion (only rendered if entries exist) -->
+    {project.devLog.length > 0 && (
+      <section class="editorial" style="padding-top: 28px;">
+        <div class="container">
+          <div style="margin-bottom: 28px; display:flex; flex-direction:column; gap:10px;">
+            <span class="mono">Dev log · {project.devLog.length} entries</span>
+            <h2 class="h2">Challenges &amp; fixes.</h2>
+          </div>
+
+          <div class="accordion" data-accordion>
+            {project.devLog.map((entry, idx) => (
+              <div class={`acc-item ${idx === 0 ? "open" : ""}`}>
+                <button
+                  type="button"
+                  class="acc-trigger"
+                  aria-expanded={idx === 0 ? "true" : "false"}
+                >
+                  <span class="mono">{entry.iteration} · {entry.date}</span>
+                  <span class="acc-q">{entry.challenge}</span>
+                  <span class="acc-sign" aria-hidden="true">
+                    {idx === 0 ? "−" : "+"}
+                  </span>
+                </button>
+                <div class="acc-panel">
+                  <div class="acc-fix">
+                    <span class="mono" style="color:var(--red); display:block; margin-bottom:6px;">
+                      Resolution
+                    </span>
+                    <p>{entry.fix}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Previous / Next Navigation -->
+    <div class="container">
+      <nav class="prevnext" aria-label="Project navigation">
+        <a href={`/projects/${prevProject.id}`}>
+          <span class="mono">← Previous</span>
+          <span class="prevnext-title">{prevProject.heading}</span>
+        </a>
+        <a href={`/projects/${nextProject.id}`}>
+          <span class="mono">Next →</span>
+          <span class="prevnext-title">{nextProject.heading}</span>
+        </a>
       </nav>
     </div>
   </main>

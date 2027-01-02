@@ -1,7 +1,6 @@
 ---
-import "@/styles/global.css"
+import "@/styles/craft.css"
 import { ClientRouter } from "astro:transitions"
-import { NavbarWrapper } from "@/components/navbar-wrapper"
 import Footer from "@/components/footer.astro"
 import { siteConfig } from "@/lib/constants"
 
@@ -13,9 +12,9 @@ interface Props {
 }
 
 const {
-  title = `${siteConfig.name} — Full-Stack & DevSecOps Engineer`,
+  title = `Systems, engineered · ${siteConfig.name}`,
   description = siteConfig.description,
-  image = "/imgs/projects/hashsecured.png",
+  image = "/imgs/projects/hashsecured.webp",
   type = "website",
 } = Astro.props
 
@@ -30,13 +29,13 @@ const ogImageUrl = new URL(image, siteConfig.url).toString()
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="author" content={siteConfig.name} />
-    <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Icons & Manifest -->
+    <!-- Pixel K Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -58,36 +57,24 @@ const ogImageUrl = new URL(image, siteConfig.url).toString()
     <meta name="twitter:image" content={ogImageUrl} />
 
     <title>{title}</title>
-
-    <!-- Zero-flash theme initialization (persisted across ClientRouter swaps) -->
-    <script is:inline>
-      (() => {
-        const applyTheme = () => {
-          const stored = localStorage.getItem("theme")
-          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-          const isDark = stored ? stored === "dark" : prefersDark
-          document.documentElement.classList.toggle("dark", isDark)
-        }
-        applyTheme()
-        document.addEventListener("astro:after-swap", applyTheme)
-      })()
-    </script>
-
     <ClientRouter fallback="swap" />
   </head>
-  <body class="bg-background text-foreground">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
-    >
-      Skip to content
-    </a>
-    <div class="relative flex min-h-svh flex-col bg-background text-foreground">
-      <NavbarWrapper client:load transition:persist />
-      <div id="main-content" class="flex-1">
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <canvas id="cursor-field" aria-hidden="true"></canvas>
+    <canvas id="ripple-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <div id="main-content">
         <slot />
       </div>
       <Footer />
     </div>
+
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <script>
+      import "@/scripts/boot"
+    </script>
   </body>
 </html>
