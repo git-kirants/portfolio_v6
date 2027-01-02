@@ -1,3 +1,5 @@
+import { onResizeRaf } from "./palette"
+
 /**
  * Pointer-draggable horizontal carousel with pixel-notched Prev/Next controls.
  */
@@ -7,33 +9,47 @@ export function initCarousel(root: HTMLElement): () => void {
   const nextBtn = root.querySelector<HTMLButtonElement>("[data-caro-next]")
   if (!viewport) return () => {}
 
-  const stepSize = () => {
+  let cachedStep = 448
+  const measureStep = () => {
     const firstSlide = viewport.querySelector<HTMLElement>(".slide")
-    if (!firstSlide) return 448
-    return firstSlide.getBoundingClientRect().width + 28
+    const track = viewport.querySelector<HTMLElement>(".caro-track")
+    const gap = track
+      ? parseFloat(getComputedStyle(track).columnGap || "28") || 28
+      : 28
+    cachedStep = firstSlide ? firstSlide.getBoundingClientRect().width + gap : 448
   }
 
+  let btnTicking = false
   const updateButtons = () => {
+    btnTicking = false
     if (prevBtn) prevBtn.disabled = viewport.scrollLeft <= 4
     if (nextBtn) {
       nextBtn.disabled =
         viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 4
     }
   }
+  const onScroll = () => {
+    if (btnTicking) return
+    btnTicking = true
+    requestAnimationFrame(updateButtons)
+  }
 
   const onPrev = () => {
-    viewport.scrollBy({ left: -stepSize(), behavior: "smooth" })
+    viewport.scrollBy({ left: -cachedStep, behavior: "smooth" })
   }
   const onNext = () => {
-    viewport.scrollBy({ left: stepSize(), behavior: "smooth" })
+    viewport.scrollBy({ left: cachedStep, behavior: "smooth" })
   }
 
   prevBtn?.addEventListener("click", onPrev)
   nextBtn?.addEventListener("click", onNext)
-  viewport.addEventListener("scroll", updateButtons, { passive: true })
-  window.addEventListener("resize", updateButtons)
+  viewport.addEventListener("scroll", onScroll, { passive: true })
+  const offResize = onResizeRaf(() => {
+    measureStep()
+    updateButtons()
+  })
 
-  // Drag-to-scroll support
+  // Drag-to-scroll support (mouse only so touch uses native momentum scrolling)
   let isDown = false
   let moved = false
   let startX = 0
@@ -53,7 +69,8 @@ export function initCarousel(root: HTMLElement): () => void {
     if (Math.abs(dx) > 5) moved = true
     viewport.scrollLeft = startScroll - dx
   }
-  const onPointerUp = () => {
+  const endDrag = () => {
+    if (!isDown) return
     isDown = false
     viewport.classList.remove("dragging")
   }
@@ -66,20 +83,23 @@ export function initCarousel(root: HTMLElement): () => void {
   }
 
   viewport.addEventListener("pointerdown", onPointerDown)
-  window.addEventListener("pointermove", onPointerMove)
-  window.addEventListener("pointerup", onPointerUp)
+  window.addEventListener("pointermove", onPointerMove, { passive: true })
+  window.addEventListener("pointerup", endDrag)
+  window.addEventListener("pointercancel", endDrag)
   viewport.addEventListener("click", onClickCapture, true)
 
+  measureStep()
   updateButtons()
 
   return () => {
     prevBtn?.removeEventListener("click", onPrev)
     nextBtn?.removeEventListener("click", onNext)
-    viewport.removeEventListener("scroll", updateButtons)
-    window.removeEventListener("resize", updateButtons)
+    viewport.removeEventListener("scroll", onScroll)
+    offResize()
     viewport.removeEventListener("pointerdown", onPointerDown)
     window.removeEventListener("pointermove", onPointerMove)
-    window.removeEventListener("pointerup", onPointerUp)
+    window.removeEventListener("pointerup", endDrag)
+    window.removeEventListener("pointercancel", endDrag)
     viewport.removeEventListener("click", onClickCapture, true)
   }
 }

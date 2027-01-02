@@ -1,8 +1,10 @@
 import {
   CELL,
-  GAP,
   THERMAL,
+  flushColorBuckets,
   hash2D,
+  observeActive,
+  onResizeRaf,
   prefersReducedMotion,
   setupCanvas,
 } from "./palette"
@@ -35,6 +37,8 @@ const GLYPHS: Record<string, string[]> = {
   " ": ["000", "000", "000", "000", "000", "000", "000"],
 }
 
+const STEP_MS = 50 // crisp 20fps pixel-step scroll
+
 /**
  * Huge scrolling thermal pixel-bitmap marquee above the Contact CTA.
  */
@@ -44,67 +48,95 @@ export function initPixelMarquee(
 ): () => void {
   const reduce = prefersReducedMotion()
   let rafId = 0
-  let { ctx, w, h } = setupCanvas(canvas)
+  let isActive = true
+  let lastDraw = 0
+  let { ctx, w, h } = setupCanvas(canvas, 1)
+  const buckets: number[][] = THERMAL.map(() => [])
 
-  const onResize = () => {
-    ;({ ctx, w, h } = setupCanvas(canvas))
-    if (reduce) draw(0)
-  }
-  window.addEventListener("resize", onResize)
+  const cellForWidth = () => (w < 640 ? 10 : w < 900 ? 12 : CELL)
 
-  // Build bitmap columns once
-  const columns: string[][] = []
+  const columns: Uint8Array[] = []
   for (const ch of phrase.toLowerCase()) {
     const g = GLYPHS[ch] ?? GLYPHS[" "]
     const gw = g[0].length
     for (let x = 0; x < gw; x++) {
-      columns.push(g.map((row) => row[x]))
+      const col = new Uint8Array(7)
+      for (let r = 0; r < 7; r++) col[r] = g[r][x] === "1" ? 1 : 0
+      columns.push(col)
     }
-    columns.push(Array(7).fill("0")) // 1-cell tracking gap
+    columns.push(new Uint8Array(7))
   }
-
   const totalCols = columns.length
-  const size = CELL - GAP
+  const start = performance.now()
+
+  const offResize = onResizeRaf(() => {
+    ;({ ctx, w, h } = setupCanvas(canvas, 1))
+    draw(reduce ? 0 : ((performance.now() - start) / 1000) * 4.2)
+  })
 
   function draw(offsetCols: number) {
     if (!ctx) return
     ctx.clearRect(0, 0, w, h)
-    const viewCols = Math.ceil(w / CELL) + 1
-    const startRow = Math.max(0, Math.floor((h / CELL - 7) / 2))
+    const step = cellForWidth()
+    const size = step - 2
+    const viewCols = Math.ceil(w / step) + 1
+    const startY = Math.max(0, Math.floor((h - 7 * step) / 2))
+    const baseOffset = Math.floor(offsetCols)
+    const fracX = Math.floor((offsetCols % 1) * step)
+    const flickerSeed = Math.floor(offsetCols * 0.2)
 
     for (let vc = 0; vc < viewCols; vc++) {
-      const srcIdx = ((Math.floor(offsetCols) + vc) % totalCols + totalCols) % totalCols
+      const srcIdx = (((baseOffset + vc) % totalCols) + totalCols) % totalCols
       const col = columns[srcIdx]
-      const screenX = vc * CELL - (offsetCols % 1) * CELL
+      const screenX = vc * step - fracX + 1
 
       for (let r = 0; r < 7; r++) {
-        if (col[r] !== "1") continue
-        const screenY = (startRow + r) * CELL
-        const hVal = hash2D(srcIdx, r + Math.floor(offsetCols * 0.2))
-        // Vibrant heatmap flicker cycling through yellow/red/neon/blue/navy
-        let color: string = THERMAL[2] // golden yellow base
-        if (hVal > 0.88) color = THERMAL[4] // neon lime
-        else if (hVal > 0.72) color = THERMAL[3] // red-orange
-        else if (hVal > 0.56) color = THERMAL[1] // royal blue
-        else if (hVal > 0.45) color = THERMAL[0] // deep navy
-        ctx.fillStyle = color
-        ctx.fillRect(screenX + 1, screenY + 1, size, size)
+        if (!col[r]) continue
+        const hVal = hash2D(srcIdx, r + flickerSeed)
+        let idx = 2 // golden yellow base
+        if (hVal > 0.88) idx = 4 // neon lime
+        else if (hVal > 0.72) idx = 3 // red-orange
+        else if (hVal > 0.56) idx = 1 // royal blue
+        else if (hVal > 0.45) idx = 0 // deep navy
+        buckets[idx].push(screenX, startY + r * step + 1)
       }
     }
+
+    flushColorBuckets(ctx, THERMAL, buckets, size)
   }
 
-  const start = performance.now()
   const tick = (now: number) => {
-    const elapsed = (now - start) / 1000
-    draw(elapsed * 4.2) // snappy crisp pixel step scroll
+    rafId = 0
+    if (!isActive || reduce) return
+    if (now - lastDraw >= STEP_MS) {
+      lastDraw = now
+      draw(((now - start) / 1000) * 4.2)
+    }
     rafId = requestAnimationFrame(tick)
   }
 
-  if (reduce) draw(0)
-  else rafId = requestAnimationFrame(tick)
+  const startLoop = () => {
+    if (!reduce && isActive && !rafId) {
+      rafId = requestAnimationFrame(tick)
+    }
+  }
+
+  draw(0)
+  const offActive = observeActive(canvas, (active) => {
+    isActive = active
+    if (active) {
+      lastDraw = 0
+      startLoop()
+    } else if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
+  })
+  startLoop()
 
   return () => {
-    cancelAnimationFrame(rafId)
-    window.removeEventListener("resize", onResize)
+    if (rafId) cancelAnimationFrame(rafId)
+    offActive()
+    offResize()
   }
 }

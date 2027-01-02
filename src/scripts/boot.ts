@@ -22,7 +22,7 @@ function destroyAll() {
 function initPage() {
   destroyAll()
 
-  // 1. Global subtle cursor blob field
+  // 1. Global subtle cursor blob field (fine pointers only, sleeps when idle)
   const cursorCanvas = document.getElementById("cursor-field")
   if (cursorCanvas instanceof HTMLCanvasElement) {
     cleanups.push(initCursorField(cursorCanvas))
@@ -79,21 +79,26 @@ function initPage() {
   // 9. Floating scroll-reveal top-right link on homepage
   const topLink = document.querySelector<HTMLElement>("[data-toplink]")
   if (topLink) {
+    let shown = window.scrollY > 360
+    topLink.classList.toggle("show", shown)
     const onScroll = () => {
-      topLink.classList.toggle("show", window.scrollY > 360)
+      const next = window.scrollY > 360
+      if (next !== shown) {
+        shown = next
+        topLink.classList.toggle("show", next)
+      }
     }
-    onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     cleanups.push(() => window.removeEventListener("scroll", onScroll))
   }
 
-  // 10. Ambient periodic pixel-K spin (matching wild's W spin)
+  // 10. Ambient periodic pixel-K spin (skips when tab is hidden, zero forced reflow)
   const logoBtn = document.querySelector<HTMLElement>("[data-spin-logo]")
   if (logoBtn) {
     const interval = window.setInterval(() => {
+      if (document.hidden) return
       logoBtn.classList.remove("spin")
-      void logoBtn.offsetWidth
-      logoBtn.classList.add("spin")
+      requestAnimationFrame(() => logoBtn.classList.add("spin"))
     }, 11000)
     cleanups.push(() => window.clearInterval(interval))
   }
@@ -122,6 +127,7 @@ function initPage() {
 
   // 12. One-click email copy with neon-black toast
   const toast = document.getElementById("copy-toast")
+  let toastTimer = 0
   document.querySelectorAll<HTMLElement>("[data-copy-email]").forEach((btn) => {
     const onClick = async (e: Event) => {
       e.preventDefault()
@@ -129,9 +135,13 @@ function initPage() {
       try {
         await navigator.clipboard.writeText(email)
         if (toast) {
+          window.clearTimeout(toastTimer)
           toast.textContent = `Copied ${email}`
           toast.classList.add("show")
-          window.setTimeout(() => toast.classList.remove("show"), 2200)
+          toastTimer = window.setTimeout(
+            () => toast.classList.remove("show"),
+            2200
+          )
         }
       } catch {
         window.location.href = `mailto:${email}`
@@ -140,11 +150,16 @@ function initPage() {
     btn.addEventListener("click", onClick)
     cleanups.push(() => btn.removeEventListener("click", onClick))
   })
+  cleanups.push(() => window.clearTimeout(toastTimer))
 
   // 13. Case-study 01 / 04 switcher (craft.wild.as/bcp style)
   document.querySelectorAll<HTMLElement>("[data-switcher]").forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[role='tab']"))
-    const panels = Array.from(root.querySelectorAll<HTMLElement>("[role='tabpanel']"))
+    const tabs = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[role='tab']")
+    )
+    const panels = Array.from(
+      root.querySelectorAll<HTMLElement>("[role='tabpanel']")
+    )
     tabs.forEach((tab, idx) => {
       const fn = () => {
         tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === idx)))
@@ -175,22 +190,30 @@ function initPage() {
   })
 
   // 15. Work archive category filter
-  document.querySelectorAll<HTMLElement>("[data-filter-root]").forEach((root) => {
-    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-filter]"))
-    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-category]"))
-    btns.forEach((btn) => {
-      const fn = () => {
-        const cat = btn.dataset.filter ?? "All"
-        btns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)))
-        cards.forEach((card) => {
-          card.style.display =
-            cat === "All" || card.dataset.category === cat ? "" : "none"
-        })
-      }
-      btn.addEventListener("click", fn)
-      cleanups.push(() => btn.removeEventListener("click", fn))
+  document
+    .querySelectorAll<HTMLElement>("[data-filter-root]")
+    .forEach((root) => {
+      const btns = Array.from(
+        root.querySelectorAll<HTMLButtonElement>("[data-filter]")
+      )
+      const cards = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-category]")
+      )
+      btns.forEach((btn) => {
+        const fn = () => {
+          const cat = btn.dataset.filter ?? "All"
+          btns.forEach((b) =>
+            b.setAttribute("aria-selected", String(b === btn))
+          )
+          cards.forEach((card) => {
+            card.style.display =
+              cat === "All" || card.dataset.category === cat ? "" : "none"
+          })
+        }
+        btn.addEventListener("click", fn)
+        cleanups.push(() => btn.removeEventListener("click", fn))
+      })
     })
-  })
 }
 
 document.addEventListener("astro:page-load", initPage)

@@ -31,7 +31,7 @@ const caseSections = [
 <Layout
   title={`${project.heading} · Case Study · ${siteConfig.name}`}
   description={project.description}
-  image={project.imageUrl}
+  image={project.imageUrl.replace(/\.svg$/, ".webp")}
   type="article"
 >
   <div class="subnav-wrap">
@@ -118,6 +118,8 @@ const caseSections = [
             <img
               src={project.imageUrl}
               alt={`${project.heading} — ${project.subheading}`}
+              width="840"
+              height="728"
               loading="eager"
               decoding="async"
             />

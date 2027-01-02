@@ -1,27 +1,27 @@
-import { CELL, GAP, PALETTE, setupCanvas } from "./palette"
+import { CELL, GAP, PALETTE, onResizeRaf, setupCanvas } from "./palette"
 
 interface RingWave {
   ox: number
   oy: number
   start: number
   color: string
-  fillColor?: string
   duration: number
 }
 
 /**
- * Interactive smiley pixel-art click/hover burst launching massive
- * concentric red-orange pixel rings across the entire viewport (exact craft.wild.as signature).
+ * Interactive smiley pixel-art click burst launching massive
+ * concentric red-orange pixel rings behind editorial text.
  */
 export function initSmileyRipple(overlay: HTMLCanvasElement): () => void {
-  let { ctx, w, h } = setupCanvas(overlay)
+  let { ctx, w, h } = setupCanvas(overlay, 1)
   const waves: RingWave[] = []
+  const timers = new Set<number>()
   let rafId = 0
+  let lastDraw = 0
 
-  const onResize = () => {
-    ;({ ctx, w, h } = setupCanvas(overlay))
-  }
-  window.addEventListener("resize", onResize)
+  const offResize = onResizeRaf(() => {
+    ;({ ctx, w, h } = setupCanvas(overlay, 1))
+  })
 
   const launch = (el: HTMLElement, color: string) => {
     const r = el.getBoundingClientRect()
@@ -36,25 +36,47 @@ export function initSmileyRipple(overlay: HTMLCanvasElement): () => void {
     })
 
     el.classList.remove("jumping")
-    void el.offsetWidth
-    el.classList.add("jumping")
+    requestAnimationFrame(() => el.classList.add("jumping"))
 
     const faceBg = el.querySelector<SVGRectElement>("[data-face-bg]")
     if (faceBg) {
-      faceBg.setAttribute("fill", color === PALETTE.red ? PALETTE.neon : PALETTE.yellow)
-      window.setTimeout(() => {
+      faceBg.setAttribute(
+        "fill",
+        color === PALETTE.red ? PALETTE.neon : PALETTE.yellow
+      )
+      const tid = window.setTimeout(() => {
+        timers.delete(tid)
         faceBg.setAttribute("fill", "transparent")
       }, 650)
+      timers.add(tid)
     }
 
-    if (!rafId) rafId = requestAnimationFrame(tick)
+    if (!rafId) {
+      lastDraw = 0
+      rafId = requestAnimationFrame(tick)
+    }
   }
 
   const size = CELL - GAP
+  const minR = CELL * 3.5
+  const minRSq = minR * minR
+  const spacing = CELL * 5.2
+  const thickness = CELL * 1.4
 
   function tick(now: number) {
+    rafId = 0
     if (!ctx) return
+
+    if (now - lastDraw < 32 && waves.length > 0) {
+      rafId = requestAnimationFrame(tick)
+      return
+    }
+    lastDraw = now
+
     ctx.clearRect(0, 0, w, h)
+    const maxR = Math.hypot(w, h) * 0.92
+    const maxCols = Math.ceil(w / CELL)
+    const maxRows = Math.ceil(h / CELL)
 
     for (let i = waves.length - 1; i >= 0; i--) {
       const wave = waves[i]
@@ -65,39 +87,43 @@ export function initSmileyRipple(overlay: HTMLCanvasElement): () => void {
         continue
       }
 
-      const maxR = Math.hypot(w, h) * 0.92
       const frontR = p * maxR
+      const frontRSq = frontR * frontR
       const alpha = Math.max(0, 1 - Math.pow(p, 1.5))
-      const spacing = CELL * 5.2
-      const thickness = CELL * 1.4
+
+      // Clamp iteration strictly to the expanding wave's bounding box
+      const c0 = Math.max(0, Math.floor((wave.ox - frontR) / CELL))
+      const c1 = Math.min(maxCols, Math.ceil((wave.ox + frontR) / CELL))
+      const r0 = Math.max(0, Math.floor((wave.oy - frontR) / CELL))
+      const r1 = Math.min(maxRows, Math.ceil((wave.oy + frontR) / CELL))
 
       ctx.fillStyle = wave.color
       ctx.globalAlpha = alpha * 0.9
 
-      // Render crisp square pixel cells strictly along concentric ring bands
-      const cols = Math.ceil(w / CELL)
-      const rows = Math.ceil(h / CELL)
-      for (let row = 0; row < rows; row++) {
-        const py = row * CELL + CELL / 2
+      for (let row = r0; row < r1; row++) {
+        const py = row * CELL + CELL * 0.5
         const dy = py - wave.oy
-        for (let col = 0; col < cols; col++) {
-          const px = col * CELL + CELL / 2
-          const dist = Math.hypot(px - wave.ox, dy)
-          if (dist > frontR || dist < CELL * 3.5) continue
-          const band = (frontR - dist) % spacing
-          if (band < thickness) {
-            ctx.fillRect(col * CELL + 1, row * CELL + 1, size, size)
+        const dy2 = dy * dy
+        const drawY = row * CELL + 1
+
+        for (let col = c0; col < c1; col++) {
+          const px = col * CELL + CELL * 0.5
+          const dx = px - wave.ox
+          const d2 = dx * dx + dy2
+          if (d2 > frontRSq || d2 < minRSq) continue
+          const dist = Math.sqrt(d2)
+          if ((frontR - dist) % spacing < thickness) {
+            ctx.fillRect(col * CELL + 1, drawY, size, size)
           }
         }
       }
-      ctx.globalAlpha = 1
     }
+    ctx.globalAlpha = 1
 
     if (waves.length > 0) {
       rafId = requestAnimationFrame(tick)
     } else {
       ctx.clearRect(0, 0, w, h)
-      rafId = 0
     }
   }
 
@@ -106,16 +132,17 @@ export function initSmileyRipple(overlay: HTMLCanvasElement): () => void {
   )
   const handlers: Array<[HTMLElement, () => void]> = []
   for (const btn of buttons) {
-    const tone =
-      btn.dataset.smiley === "bad" ? PALETTE.blue : PALETTE.red
+    const tone = btn.dataset.smiley === "bad" ? PALETTE.blue : PALETTE.red
     const fn = () => launch(btn, tone)
     btn.addEventListener("click", fn)
     handlers.push([btn, fn])
   }
 
   return () => {
-    cancelAnimationFrame(rafId)
-    window.removeEventListener("resize", onResize)
+    if (rafId) cancelAnimationFrame(rafId)
+    for (const tid of timers) window.clearTimeout(tid)
+    timers.clear()
+    offResize()
     for (const [btn, fn] of handlers) {
       btn.removeEventListener("click", fn)
     }

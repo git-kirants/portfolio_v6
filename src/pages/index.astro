@@ -11,8 +11,6 @@ import {
   stackLayers,
   techToneMap,
 } from "@/lib/constants"
-
-const pxfxCells = Array.from({ length: 80 })
 ---
 
 <Layout
@@ -92,25 +90,6 @@ const pxfxCells = Array.from({ length: 80 })
     <!-- 3. SELECTED WORK CAROUSEL (#work) -->
     <section class="caro-section" id="work" data-carousel>
       <div class="caro-shell">
-        <div class="caro-arrows">
-          <button
-            type="button"
-            class="pxbtn pxbtn-arrow"
-            data-caro-prev
-            aria-label="Previous projects"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            class="pxbtn pxbtn-arrow"
-            data-caro-next
-            aria-label="Next projects"
-          >
-            →
-          </button>
-        </div>
-
         <div class="caro-viewport" data-caro-viewport>
           <div class="caro-track">
             {portfolioProjects.map((project) => (
@@ -119,6 +98,8 @@ const pxfxCells = Array.from({ length: 80 })
                   <img
                     src={project.imageUrl}
                     alt={`${project.heading} — ${project.subheading}`}
+                    width="840"
+                    height="728"
                     loading="lazy"
                     decoding="async"
                   />
@@ -142,6 +123,25 @@ const pxfxCells = Array.from({ length: 80 })
               </article>
             ))}
           </div>
+        </div>
+
+        <div class="caro-arrows">
+          <button
+            type="button"
+            class="pxbtn pxbtn-arrow"
+            data-caro-prev
+            aria-label="Previous projects"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="pxbtn pxbtn-arrow"
+            data-caro-next
+            aria-label="Next projects"
+          >
+            →
+          </button>
         </div>
       </div>
 
@@ -329,9 +329,7 @@ const pxfxCells = Array.from({ length: 80 })
             <div>
               <a href="/projects/hashsecured" class="pxbtn">
                 <span>Read the full case study</span>
-                <span class="pxfx" aria-hidden="true">
-                  {pxfxCells.map(() => <i />)}
-                </span>
+                <span class="pxfx" aria-hidden="true"></span>
               </a>
             </div>
           </div>
@@ -483,9 +481,7 @@ const pxfxCells = Array.from({ length: 80 })
         <div class="contact-inner" data-reveal>
           <a href={`mailto:${siteConfig.email}`} class="pxbtn pxbtn-lg">
             <span>Get in touch</span>
-            <span class="pxfx" aria-hidden="true">
-              {pxfxCells.map(() => <i />)}
-            </span>
+            <span class="pxfx" aria-hidden="true"></span>
           </a>
 
           <p class="contact-copy">

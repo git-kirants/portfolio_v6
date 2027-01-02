@@ -1,55 +1,105 @@
-import { CELL, GAP, PALETTE, THERMAL, hash2D, setupCanvas } from "./palette"
+import {
+  CELL,
+  GAP,
+  PALETTE,
+  THERMAL,
+  hash2D,
+  onResizeRaf,
+  setupCanvas,
+} from "./palette"
 
 type Piece = { shape: number[][]; color: string; x: number; y: number }
 
 const SHAPES: Array<{ shape: number[][]; color: string }> = [
   { shape: [[1, 1, 1, 1]], color: PALETTE.blue },
-  { shape: [[1, 1], [1, 1]], color: PALETTE.yellow },
-  { shape: [[0, 1, 0], [1, 1, 1]], color: PALETTE.violet },
-  { shape: [[1, 0, 0], [1, 1, 1]], color: PALETTE.navy },
-  { shape: [[0, 0, 1], [1, 1, 1]], color: PALETTE.red },
-  { shape: [[1, 1, 0], [0, 1, 1]], color: PALETTE.neon },
-  { shape: [[0, 1, 1], [1, 1, 0]], color: PALETTE.red },
+  {
+    shape: [
+      [1, 1],
+      [1, 1],
+    ],
+    color: PALETTE.yellow,
+  },
+  {
+    shape: [
+      [0, 1, 0],
+      [1, 1, 1],
+    ],
+    color: PALETTE.violet,
+  },
+  {
+    shape: [
+      [1, 0, 0],
+      [1, 1, 1],
+    ],
+    color: PALETTE.navy,
+  },
+  {
+    shape: [
+      [0, 0, 1],
+      [1, 1, 1],
+    ],
+    color: PALETTE.red,
+  },
+  {
+    shape: [
+      [1, 1, 0],
+      [0, 1, 1],
+    ],
+    color: PALETTE.neon,
+  },
+  {
+    shape: [
+      [0, 1, 1],
+      [1, 1, 0],
+    ],
+    color: PALETTE.red,
+  },
 ]
 
 /**
  * Interactive Tetris skyline footer:
- * - Idle state draws a lively colorful pixel skyline along the bottom edge.
- * - Clicking "play" smoothly expands the footer into a full-width playable Tetris board!
+ * - Idle state draws a lively colorful pixel skyline once (zero idle rAF).
+ * - Playing mode redraws strictly when pieces move/drop/rotate (dirty flag).
  */
 export function initTetrisFooter(footer: HTMLElement): () => void {
   const canvas = footer.querySelector<HTMLCanvasElement>("#tetris-canvas")
   const playBtn = footer.querySelector<HTMLButtonElement>("[data-tetris-play]")
-  const closeBtn = footer.querySelector<HTMLButtonElement>("[data-tetris-close]")
-  const replayBtn = footer.querySelector<HTMLButtonElement>("[data-tetris-replay]")
+  const closeBtn =
+    footer.querySelector<HTMLButtonElement>("[data-tetris-close]")
+  const replayBtn = footer.querySelector<HTMLButtonElement>(
+    "[data-tetris-replay]"
+  )
   const scoreEl = footer.querySelector<HTMLElement>("[data-tetris-score]")
   const gameOverEl = footer.querySelector<HTMLElement>("[data-tetris-over]")
-  const padButtons = footer.querySelectorAll<HTMLButtonElement>("[data-tetris-act]")
+  const padButtons =
+    footer.querySelectorAll<HTMLButtonElement>("[data-tetris-act]")
   if (!canvas) return () => {}
 
-  let { ctx, w, h } = setupCanvas(canvas)
+  let { ctx, w, h } = setupCanvas(canvas, 1)
   const size = CELL - GAP
 
   let playing = false
   let gameOver = false
   let score = 0
   let cols = Math.max(12, Math.floor(w / CELL))
-  let rows = Math.max(6, Math.floor(h / CELL))
+  let rows = Math.max(12, Math.floor(h / CELL))
   let board: (string | null)[][] = []
   let active: Piece | null = null
   let dropTimer = 0
   let lastTime = 0
   let rafId = 0
+  let transitionTimer = 0
 
   const resetBoard = () => {
     cols = Math.max(12, Math.floor(w / CELL))
-    rows = 28 // exact match to 392px / 14px
+    rows = Math.max(12, Math.floor(h / CELL))
     board = Array.from({ length: rows }, () => Array(cols).fill(null))
     score = 0
     gameOver = false
     updateScore()
     gameOverEl?.classList.remove("show")
     spawnPiece()
+    drawGame()
   }
 
   const updateScore = () => {
@@ -104,44 +154,52 @@ export function initTetrisFooter(footer: HTMLElement): () => void {
         r++
       }
     }
-    if (cleared > 0) {
-      score += cleared * cleared * 100
-      updateScore()
-    } else {
-      score += 10
-      updateScore()
-    }
+    score += cleared > 0 ? cleared * cleared * 100 : 10
+    updateScore()
     spawnPiece()
   }
 
   const move = (dx: number) => {
-    if (!playing || gameOver || !active) return
-    if (!collides(active, dx, 0, active.shape)) active.x += dx
+    if (!playing || gameOver || !active) return false
+    if (!collides(active, dx, 0, active.shape)) {
+      active.x += dx
+      return true
+    }
+    return false
   }
 
   const softDrop = () => {
-    if (!playing || gameOver || !active) return
+    if (!playing || gameOver || !active) return false
     if (!collides(active, 0, 1, active.shape)) active.y++
     else lockPiece()
+    return true
   }
 
   const hardDrop = () => {
-    if (!playing || gameOver || !active) return
+    if (!playing || gameOver || !active) return false
     while (!collides(active, 0, 1, active.shape)) active.y++
     lockPiece()
+    return true
   }
 
   const tryRotate = () => {
-    if (!playing || gameOver || !active) return
+    if (!playing || gameOver || !active) return false
     const next = rotate(active.shape)
-    if (!collides(active, 0, 0, next)) active.shape = next
-    else if (!collides(active, -1, 0, next)) {
+    if (!collides(active, 0, 0, next)) {
+      active.shape = next
+      return true
+    }
+    if (!collides(active, -1, 0, next)) {
       active.x--
       active.shape = next
-    } else if (!collides(active, 1, 0, next)) {
+      return true
+    }
+    if (!collides(active, 1, 0, next)) {
       active.x++
       active.shape = next
+      return true
     }
+    return false
   }
 
   const drawSkyline = () => {
@@ -149,10 +207,9 @@ export function initTetrisFooter(footer: HTMLElement): () => void {
     ctx.clearRect(0, 0, w, h)
     const skyCols = Math.ceil(w / CELL)
     const skyRows = Math.floor(h / CELL)
+    const clearHalfCols = w < 520 ? 3.5 : 5
     for (let c = 0; c < skyCols; c++) {
-      // Leave clean breathing margin behind centered play button
-      const centerDist = Math.abs(c - skyCols / 2)
-      if (centerDist < 5) continue
+      if (Math.abs(c - skyCols / 2) < clearHalfCols) continue
       const barH = Math.floor(hash2D(c, 3.7) * Math.min(skyRows - 1, 7))
       if (hash2D(c, 9.1) < 0.25) continue
       for (let r = 0; r < barH; r++) {
@@ -169,8 +226,10 @@ export function initTetrisFooter(footer: HTMLElement): () => void {
     ctx.clearRect(0, 0, w, h)
 
     for (let r = 0; r < rows; r++) {
+      const row = board[r]
+      if (!row) continue
       for (let c = 0; c < cols; c++) {
-        const color = board[r]?.[c]
+        const color = row[c]
         if (color) {
           ctx.fillStyle = color
           ctx.fillRect(c * CELL + 1, r * CELL + 1, size, size)
@@ -179,7 +238,6 @@ export function initTetrisFooter(footer: HTMLElement): () => void {
     }
 
     if (active) {
-      // Subtle ghost preview
       let ghostY = active.y
       while (!collides(active, 0, ghostY - active.y + 1, active.shape)) ghostY++
       ctx.globalAlpha = 0.2
@@ -201,7 +259,6 @@ export function initTetrisFooter(footer: HTMLElement): () => void {
       for (let r = 0; r < active.shape.length; r++) {
         for (let c = 0; c < active.shape[r].length; c++) {
           if (active.shape[r][c]) {
-            ctx.fillStyle = active.color
             ctx.fillRect(
               (active.x + c) * CELL + 1,
               (active.y + r) * CELL + 1,
@@ -215,88 +272,117 @@ export function initTetrisFooter(footer: HTMLElement): () => void {
   }
 
   const loop = (now: number) => {
+    rafId = 0
+    if (!playing || gameOver || document.hidden) return
+
     const dt = Math.min(0.1, (now - lastTime) / 1000)
     lastTime = now
+    dropTimer += dt
+    const interval = Math.max(0.16, 0.55 - Math.floor(score / 500) * 0.04)
+    if (dropTimer >= interval) {
+      dropTimer = 0
+      if (softDrop()) drawGame()
+    }
 
-    if (playing && !gameOver) {
-      dropTimer += dt
-      const interval = Math.max(0.16, 0.55 - Math.floor(score / 500) * 0.04)
-      if (dropTimer >= interval) {
-        dropTimer = 0
-        softDrop()
-      }
-      drawGame()
+    if (!gameOver) {
       rafId = requestAnimationFrame(loop)
-    } else if (playing) {
-      drawGame()
     }
   }
 
   const start = () => {
     playing = true
+    window.clearTimeout(transitionTimer)
     footer.classList.add("playing")
-    window.setTimeout(() => {
-      ;({ ctx, w, h } = setupCanvas(canvas))
+    transitionTimer = window.setTimeout(() => {
+      if (!playing) return
+      ;({ ctx, w, h } = setupCanvas(canvas, 1))
       resetBoard()
       footer.scrollIntoView({ behavior: "smooth", block: "end" })
       lastTime = performance.now()
       dropTimer = 0
-      cancelAnimationFrame(rafId)
+      if (rafId) cancelAnimationFrame(rafId)
       rafId = requestAnimationFrame(loop)
-    }, 320)
+    }, 340)
   }
 
   const stop = () => {
     playing = false
-    cancelAnimationFrame(rafId)
+    window.clearTimeout(transitionTimer)
+    if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
     footer.classList.remove("playing")
     gameOverEl?.classList.remove("show")
-    window.setTimeout(() => {
-      ;({ ctx, w, h } = setupCanvas(canvas))
+    transitionTimer = window.setTimeout(() => {
+      if (playing) return
+      ;({ ctx, w, h } = setupCanvas(canvas, 1))
       drawSkyline()
-    }, 320)
+    }, 340)
+  }
+
+  const onReplay = () => {
+    resetBoard()
+    lastTime = performance.now()
+    dropTimer = 0
+    if (rafId) cancelAnimationFrame(rafId)
+    rafId = requestAnimationFrame(loop)
   }
 
   const onKey = (e: KeyboardEvent) => {
     if (!playing || gameOver) return
-    if (["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", " "].includes(e.key)) {
+    if (
+      ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", " "].includes(e.key)
+    ) {
       e.preventDefault()
     }
-    if (e.key === "ArrowLeft") move(-1)
-    else if (e.key === "ArrowRight") move(1)
-    else if (e.key === "ArrowDown") softDrop()
-    else if (e.key === "ArrowUp") tryRotate()
-    else if (e.key === " ") hardDrop()
+    let changed = false
+    if (e.key === "ArrowLeft") changed = move(-1)
+    else if (e.key === "ArrowRight") changed = move(1)
+    else if (e.key === "ArrowDown") changed = softDrop()
+    else if (e.key === "ArrowUp") changed = tryRotate()
+    else if (e.key === " ") changed = hardDrop()
     else if (e.key === "Escape") stop()
-    drawGame()
+    if (changed) drawGame()
   }
 
-  const onResize = () => {
-    ;({ ctx, w, h } = setupCanvas(canvas))
-    if (playing) drawGame()
-    else drawSkyline()
+  const onVis = () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    } else if (!document.hidden && playing && !gameOver && !rafId) {
+      lastTime = performance.now()
+      rafId = requestAnimationFrame(loop)
+    }
   }
+
+  const offResize = onResizeRaf(() => {
+    ;({ ctx, w, h } = setupCanvas(canvas, 1))
+    if (playing) {
+      cols = Math.max(12, Math.floor(w / CELL))
+      rows = Math.max(12, Math.floor(h / CELL))
+      drawGame()
+    } else {
+      drawSkyline()
+    }
+  })
 
   playBtn?.addEventListener("click", start)
   closeBtn?.addEventListener("click", stop)
-  replayBtn?.addEventListener("click", () => {
-    resetBoard()
-    lastTime = performance.now()
-    cancelAnimationFrame(rafId)
-    rafId = requestAnimationFrame(loop)
-  })
+  replayBtn?.addEventListener("click", onReplay)
   window.addEventListener("keydown", onKey)
-  window.addEventListener("resize", onResize)
+  document.addEventListener("visibilitychange", onVis)
 
   const padHandlers: Array<[HTMLButtonElement, () => void]> = []
   padButtons.forEach((btn) => {
     const fn = () => {
       const act = btn.dataset.tetrisAct
-      if (act === "left") move(-1)
-      else if (act === "right") move(1)
-      else if (act === "rotate") tryRotate()
-      else if (act === "drop") hardDrop()
-      drawGame()
+      let changed = false
+      if (act === "left") changed = move(-1)
+      else if (act === "right") changed = move(1)
+      else if (act === "rotate") changed = tryRotate()
+      else if (act === "drop") changed = hardDrop()
+      if (changed) drawGame()
     }
     btn.addEventListener("click", fn)
     padHandlers.push([btn, fn])
@@ -305,11 +391,15 @@ export function initTetrisFooter(footer: HTMLElement): () => void {
   drawSkyline()
 
   return () => {
-    cancelAnimationFrame(rafId)
+    playing = false
+    window.clearTimeout(transitionTimer)
+    if (rafId) cancelAnimationFrame(rafId)
     playBtn?.removeEventListener("click", start)
     closeBtn?.removeEventListener("click", stop)
+    replayBtn?.removeEventListener("click", onReplay)
     window.removeEventListener("keydown", onKey)
-    window.removeEventListener("resize", onResize)
+    document.removeEventListener("visibilitychange", onVis)
+    offResize()
     for (const [b, fn] of padHandlers) b.removeEventListener("click", fn)
   }
 }

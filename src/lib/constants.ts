@@ -267,7 +267,7 @@ export const portfolioProjects: ProjectProps[] = [
       "Per-user Kubernetes namespace isolation with ephemeral K8s Secrets",
       "Real-time scan progress via Server-Sent Events over Redis pub/sub",
     ],
-    imageUrl: "/imgs/projects/hashsecured.webp",
+    imageUrl: "/imgs/projects/hashsecured.svg",
     techStack: [
       "Next.js",
       "TypeScript",
@@ -346,7 +346,7 @@ export const portfolioProjects: ProjectProps[] = [
       "Multi-role Django marketplace connecting homeowners with verified service providers and live status tracking.",
     description:
       "Full-stack platform connecting homeowners with verified service providers for plumbing, electrical, and maintenance work. Features role-based access for tenants, providers, and admins, live service tracking, and secure authentication.",
-    imageUrl: "/imgs/projects/homefix.webp",
+    imageUrl: "/imgs/projects/homefix.svg",
     techStack: ["Django", "Python", "MySQL", "JavaScript"],
     liveDemoUrl: "#",
     sourceCodeUrl: "https://github.com/git-kirants/django-homefix",
@@ -409,7 +409,7 @@ export const portfolioProjects: ProjectProps[] = [
       "Unity and ARCore simulator guiding users step-by-step through PC hardware assembly with custom Blender 3D models.",
     description:
       "Augmented reality application for simulating PC assembly and hardware troubleshooting. Guides users step-by-step with real-time error feedback, built with Unity 2022, ARCore, C#, and custom Blender 3D models.",
-    imageUrl: "/imgs/projects/revivelab.webp",
+    imageUrl: "/imgs/projects/revivelab.svg",
     techStack: ["Unity", "C#", "ARCore", "Blender"],
     liveDemoUrl: "#",
     sourceCodeUrl: "https://github.com/git-kirants/reviveLAB",
@@ -435,7 +435,7 @@ export const portfolioProjects: ProjectProps[] = [
       "Zero-dependency mobile jigsaw built for the INFINIA 2024 treasure hunt and deployed on Vercel.",
     description:
       "A browser-based jigsaw puzzle built for the INFINIA 2024 treasure hunt event. Players solve tiered puzzles to uncover clues for event locations — lightweight vanilla HTML, CSS, and JavaScript deployed on Vercel.",
-    imageUrl: "/imgs/projects/puzzler.webp",
+    imageUrl: "/imgs/projects/puzzler.svg",
     techStack: ["HTML", "CSS", "JavaScript", "Vercel"],
     liveDemoUrl: "https://puzzlerjigsaw.vercel.app",
     sourceCodeUrl: "https://github.com/git-kirants/puzzlerjigsaw",
@@ -461,7 +461,7 @@ export const portfolioProjects: ProjectProps[] = [
       "Python desktop utility pulling high-res Unsplash photography and applying wallpapers in one click.",
     description:
       "A desktop utility that fetches curated high-resolution wallpapers from the Unsplash API and lets users apply them directly as their desktop background. Built with Python, Tkinter, and cx_Freeze.",
-    imageUrl: "/imgs/projects/splashpaper.webp",
+    imageUrl: "/imgs/projects/splashpaper.svg",
     techStack: ["Python", "Tkinter", "cx_Freeze", "Unsplash API"],
     liveDemoUrl: "https://github.com/git-kirants/SplashPaper/releases",
     sourceCodeUrl: "https://github.com/git-kirants/SplashPaper",
@@ -487,7 +487,7 @@ export const portfolioProjects: ProjectProps[] = [
       "Responsive corporate website built with Next.js, Tailwind CSS, and crisp motion choreography.",
     description:
       "A responsive corporate website built with Next.js, Tailwind CSS, and Framer Motion — focused on crisp layout hierarchy, smooth motion choreography, and fast page loads.",
-    imageUrl: "/imgs/projects/grapesgenix.webp",
+    imageUrl: "/imgs/projects/grapesgenix.svg",
     techStack: ["Next.js", "Tailwind CSS", "Framer Motion"],
     liveDemoUrl: "https://grapesgenix.com",
     sourceCodeUrl: "https://github.com/git-kirants/grapesgenixwebsite",
